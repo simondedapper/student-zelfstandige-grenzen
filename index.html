@@ -489,7 +489,7 @@ function render(){
     <dl class="facts"><dt>Grens (${l.on})</dt><dd>${eur2(l.lim)}</dd><dt>Jij nu</dt><dd>${eur(x.val)}</dd><dt>In omzet</dt><dd>${eur(x.at)}</dd><dt>Ruimte</dt><dd>${room}</dd></dl>
     <p>${x.hit?l.over(r,s):(typeof l.ok==='function'?l.ok(s,r):l.ok)}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
   const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen betaald in 2026',-r.paid],['= Brutowinst',r.bw,1],[`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],[r.settle>=0?'  waarvan nog te betalen bij afrekening (± 2028)':'  terug te krijgen bij afrekening (± 2028)',Math.abs(r.settle)],['− Personenbelasting (federaal)',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
-  $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(v)}</td></tr>`).join('');
+  $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(Math.abs(v))}</td></tr>`).join('');
   $('paidBox').hidden=s.paidMode!=='ander';
   $('homeY').setAttribute('aria-pressed',s.home);$('homeN').setAttribute('aria-pressed',!s.home);
   you(r,L,s);
