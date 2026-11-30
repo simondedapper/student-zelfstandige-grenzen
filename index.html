@@ -460,8 +460,8 @@ const LIM=[
   over:()=>'Je ouders verliezen hun belastingvoordeel voor jou. Dat kost hen enkele honderden euro per jaar. Jouw eigen belasting verandert niet.',
   src:['KU Leuven Stuvo','https://www.kuleuven.be/stuvo/werkervaring/studentenjob/wetgeving/belastingen-kind-ten-laste']},
  {id:'hb',pg:'statuut',t:'Statuut en Groeipakket',key:'N',lim:G.sbHigh,on:'netto belastbaar inkomen',
-  ok:'Je blijft student-zelfstandige en je ouders houden het Groeipakket.',
-  over:()=>'Je bent zelfstandige in hoofdberoep, daardoor krijgen je ouders geen Groeipakket meer voor jou.',
+  ok:s=>s.home?'Je blijft student-zelfstandige en je ouders houden het Groeipakket.':'Je blijft student-zelfstandige en houdt het Groeipakket.',
+  over:(r,s)=>s.home?'Je bent zelfstandige in hoofdberoep, daardoor krijgen je ouders geen Groeipakket meer voor jou.':'Je bent zelfstandige in hoofdberoep, daardoor krijg je geen Groeipakket meer.',
   src:['Vlaams Groeipakket','https://www.vlaanderen.be/vlaams-groeipakket-behouden-voor-wie-werkt-en-studeert']}
 ];
 
@@ -489,7 +489,7 @@ function render(){
     return`<article class="card${x.na?' off':''}"><div class="head"><h3>${l.t}</h3><span class="pill ${cls}">${lab}</span></div>
     ${x.na?'<p>Je woont niet bij je ouders, dus deze grens speelt niet.</p>':`<div class="meter${x.hit?' over':''}"><i style="width:${fillp}%"></i></div>
     <dl class="facts"><dt>Grens (${l.on})</dt><dd>${eur2(l.lim)}</dd><dt>Jij nu</dt><dd>${eur(x.val)}</dd><dt>In omzet</dt><dd>${eur(x.at)}</dd><dt>Ruimte</dt><dd>${room}</dd></dl>
-    <p>${x.hit?l.over(r):l.ok}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
+    <p>${x.hit?l.over(r,s):(typeof l.ok==='function'?l.ok(s):l.ok)}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
   const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen betaald in 2026',-r.paid],['= Brutowinst',r.bw,1],[`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],[r.settle>=0?'  waarvan nog te betalen bij afrekening (± 2028)':'  terug te krijgen bij afrekening (± 2028)',Math.abs(r.settle)],['− Personenbelasting + gemeente',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
   $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(v)}</td></tr>`).join('');
   $('paidBox').hidden=s.paidMode!=='ander';
@@ -510,7 +510,7 @@ function you(r,L,s){
   box('tl','',s.home?[['Brutowinst',eur(r.bw)],['− vrijgestelde schijf',eur(Math.min(r.bw,G.vrij))],['− 20% kosten',eur(Math.max(0,r.bw-G.vrij)*G.nbmPct)],['Nettobestaansmiddelen',eur(r.nbm)],['Grens',eur(G.nbm)],['Ruimte',room(tl)]]:[],
     !s.home?'Je woont niet bij je ouders, dus deze grens speelt voor jou niet.':tl.hit?'Je ouders kunnen je niet meer ten laste nemen.':'Je ouders kunnen je ten laste blijven nemen.');
   box('hb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbHigh)],['Grens in omzet',eur(hb.at)],['Ruimte',room(hb)]],
-    hb.hit?'Je bent zelfstandige in hoofdberoep, daardoor krijgen je ouders geen Groeipakket meer voor jou.':'Je blijft student-zelfstandige en je ouders houden het Groeipakket.');
+    LIM[3].ok&&hb.hit?LIM[3].over(r,s):LIM[3].ok(s));
   box('fo','',[['Brutowinst',eur(r.bw)],['Forfait (30%)',eur(r.f)],['Netto belastbaar',eur(r.N)]],
     r.f>=G.forfMax-0.5?'Je zit aan het maximum van € 6.070.':`Je mag ${eur(r.f)} kosten aftrekken zonder bewijs. Zonder forfait zou je netto inkomen ${eur(r.bw)} zijn.`);
 }
