@@ -445,7 +445,7 @@ function omzetFor(key,target,s){
 const LIM=[
  {id:'sb',pg:'sociale-bijdragen',t:'Sociale bijdragen',key:'N',lim:G.sbLow,on:'netto belastbaar inkomen',
   ok:'Je betaalt geen sociale bijdragen. Vraag de vrijstelling zelf aan bij je sociaal verzekeringsfonds, anders betaal je toch voorlopige bijdragen.',
-  over:r=>r.hb?`Je bent zelfstandige in hoofdberoep: je betaalt 20,5% op je héle netto inkomen, ongeveer ${eur(r.sb)} voor 2026. Als student-zelfstandige was dat ${eur(r.sbS)} geweest.`:`Je betaalt 20,5% op het deel boven € 8.687,04. Dat is ongeveer ${eur(r.sb)} voor 2026.`,
+  over:r=>r.hb?`Je bent zelfstandige in hoofdberoep: je betaalt 20,5% op je héle netto inkomen, ongeveer ${eur(r.sb)} voor 2026.`:`Je betaalt 20,5% op het deel boven € 8.687,04. Dat is ongeveer ${eur(r.sb)} voor 2026.`,
   src:['RSVZ','https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sociaal-beleid-vorm-geven/zelfstandigen/bijdragennota_2026_tabel_nl.pdf']},
  {id:'pb',pg:'personenbelasting',t:'Personenbelasting',key:'N',lim:G.bvs,on:'netto belastbaar inkomen',
   ok:'Je netto inkomen blijft binnen de belastingvrije som. Je betaalt geen personenbelasting.',
@@ -457,7 +457,7 @@ const LIM=[
   src:['KU Leuven Stuvo','https://www.kuleuven.be/stuvo/werkervaring/studentenjob/wetgeving/belastingen-kind-ten-laste']},
  {id:'hb',pg:'statuut',t:'Statuut en Groeipakket',key:'N',lim:G.sbHigh,on:'netto belastbaar inkomen',
   ok:'Je blijft student-zelfstandige en je ouders houden het Groeipakket.',
-  over:r=>`Je wordt zelfstandige in hoofdberoep: 20,5% sociale bijdragen op je héle netto inkomen (± ${eur(r.sb)} in plaats van ${eur(r.sbS)}) en geen Groeipakket meer.`,
+  over:r=>`Je wordt zelfstandige in hoofdberoep: 20,5% sociale bijdragen op je héle netto inkomen (± ${eur(r.sb)}) en geen Groeipakket meer.`,
   src:['Vlaams Groeipakket','https://www.vlaanderen.be/vlaams-groeipakket-behouden-voor-wie-werkt-en-studeert']}
 ];
 
@@ -499,7 +499,7 @@ function you(r,L,s){
   const room=x=>x.hit?`${eur(s.omzet-x.at)} erboven`:`nog ${eur(x.at-s.omzet)}`;
   const sb=at('sb'),pb=at('pb'),tl=at('tl'),hb=at('hb');
   box('sb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbLow)],['Grens in omzet',eur(sb.at)],['Ruimte',room(sb)],['Sociale bijdragen',eur(r.sb)]],
-    r.hb?`Je zit boven € 17.374,08 en bent dus zelfstandige in hoofdberoep: 20,5% op je héle netto inkomen van ${eur(r.N)}. Dat is ${eur(r.sb-r.sbS)} meer dan als student-zelfstandige.`:sb.hit?`Je betaalt 20,5% op ${eur(r.N-G.sbLow)} (het deel boven de grens).`:'Je zit onder de grens: geen sociale bijdragen, als je de vrijstelling aanvraagt.');
+    r.hb?`Je zit boven € 17.374,08 en bent dus zelfstandige in hoofdberoep: 20,5% op je héle netto inkomen van ${eur(r.N)}.`:sb.hit?`Je betaalt 20,5% op ${eur(r.N-G.sbLow)} (het deel boven de grens).`:'Je zit onder de grens: geen sociale bijdragen, als je de vrijstelling aanvraagt.');
   box('pb','',[['Netto belastbaar',eur(r.N)],['Belastingvrije som',eur(G.bvs)],['Grens in omzet',eur(pb.at)],['Ruimte',room(pb)],['Federale belasting',eur(r.fed)],['Gemeentebelasting',eur(r.gem)]],
     pb.hit?`Totaal ongeveer ${eur(r.fed+r.gem)} belasting voor 2026.`:'Je netto inkomen valt binnen de belastingvrije som: geen belasting.');
   box('tl','',s.home?[['Brutowinst',eur(r.bw)],['− vrijgestelde schijf',eur(Math.min(r.bw,G.vrij))],['− 20% kosten',eur(Math.max(0,r.bw-G.vrij)*G.nbmPct)],['Nettobestaansmiddelen',eur(r.nbm)],['Grens',eur(G.nbm)],['Ruimte',room(tl)]]:[],
