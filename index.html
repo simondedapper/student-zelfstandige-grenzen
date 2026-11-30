@@ -89,12 +89,55 @@ select{width:100%;min-height:44px;font:16px Inter,sans-serif;border:1px solid va
 .calc ul{padding-left:18px;margin:0}
 .calc a{color:var(--bg)}
 footer{font-size:14px;color:var(--soft)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--ink);padding:0 max(5vw,16px)}
+.tabs .row{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:var(--bg);text-decoration:none;font:500 15px Inter,sans-serif;padding:14px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{border-bottom-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.tabs a[aria-current=page]{border-bottom-color:var(--pink);font-weight:700}
+[data-view][hidden]{display:none}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);padding-top:6px}
+.more:hover{color:var(--pink)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--soft);margin-bottom:10px}
+.back:hover{color:var(--pink)}
+.doc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:40px;align-items:start}
+.doc h1{max-width:none;margin-bottom:14px}
+.doc h2{font-size:22px;margin:32px 0 10px}
+.doc p,.doc li{max-width:68ch}
+.doc ul,.doc ol{padding-left:20px}
+.doc li{margin-bottom:6px}
+.intro{font-size:18px}
+.tbl{border:1px solid var(--line);border-radius:12px;overflow-x:auto;background:var(--card)}
+.tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{font-size:14px;color:var(--soft);font-weight:600}
+.tbl td.n{text-align:right;white-space:nowrap;font-weight:600}
+.note{background:var(--card);border-left:4px solid var(--pink);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.you{position:sticky;top:64px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.you h3{margin-bottom:4px}
+.you .facts{margin:14px 0}
+.you p{font-size:15px;margin:0}
+.chain{display:grid;gap:6px;margin:14px 0}
+.chain div{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.chain b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.chain .em{border-color:var(--pink)}
+@media(max-width:900px){.doc .wrap{grid-template-columns:minmax(0,1fr)}.you{position:static}}
 @media(max-width:900px){.first{grid-template-columns:minmax(0,1fr);grid-template-areas:"res" "inp"}.calc .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.legend{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.fill,.pin{transition:none}}
 </style>
 </head>
 <body>
+<nav class="tabs" aria-label="Pagina's"><div class="row">
+  <a href="#grenzen">Jouw grenzen</a>
+  <a href="#sociale-bijdragen">Sociale bijdragen</a>
+  <a href="#personenbelasting">Personenbelasting</a>
+  <a href="#ten-laste">Ten laste van je ouders</a>
+  <a href="#statuut">Statuut en Groeipakket</a>
+  <a href="#forfait">Het forfait</a>
+</div></nav>
+<main>
+<div data-view="grenzen">
 <header class="band"><div class="wrap">
   <h1>Hoeveel mag je verdienen als student-zelfstandige?</h1>
   <p class="lede">Vul je omzet van 2026 in. Je ziet meteen waar je staat tegenover de vier grenzen die tellen: sociale bijdragen, personenbelasting, fiscaal ten laste van je ouders en je statuut met Groeipakket.</p>
@@ -164,6 +207,195 @@ footer{font-size:14px;color:var(--soft)}
     <p style="margin-top:14px">Bronnen: <a href="https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sociaal-beleid-vorm-geven/zelfstandigen/bijdragennota_2026_tabel_nl.pdf">RSVZ bijdragen 2026</a> · <a href="https://www.bdo.be/nl-be/publicaties/news-alerts/2026/kerncijfers-personenbelasting-geindexeerde-bedragen-inkomstenbelastingen-(aj-2025-2026-2027)">BDO kerncijfers AJ 2027</a> · <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/beroepsinkomen">FOD Financiën forfait</a> · <a href="https://www.kuleuven.be/stuvo/werkervaring/studentenjob/wetgeving/belastingen-kind-ten-laste">KU Leuven ten laste</a> · <a href="https://www.vlaanderen.be/vlaams-groeipakket-behouden-voor-wie-werkt-en-studeert">Vlaams Groeipakket</a></p>
   </div>
 </div></section>
+</div>
+
+<article data-view="sociale-bijdragen" class="band doc" hidden><div class="wrap">
+  <div>
+    <a class="back" href="#grenzen">← Terug naar je grenzen</a>
+    <h1>Sociale bijdragen</h1>
+    <p class="intro">Als zelfstandige betaal je zelf bijdragen voor je sociale zekerheid. Als student-zelfstandige betaal je pas iets als je netto inkomen boven € 8.687,04 komt.</p>
+
+    <h2>Wat zijn het?</h2>
+    <p>Sociale bijdragen zijn het geld waarmee België de sociale zekerheid betaalt: pensioenen, uitkeringen bij ziekte, het Groeipakket en zo verder. Werk je als werknemer, dan houdt je werkgever die bijdragen af van je loon. Als zelfstandige heb je geen werkgever, dus betaal je ze zelf, elk kwartaal, aan je sociaal verzekeringsfonds (bv. Acerta, Xerius, Liantis, Partena).</p>
+
+    <h2>Waarom is er een apart statuut voor studenten?</h2>
+    <p>Een gewone zelfstandige in hoofdberoep betaalt altijd een minimumbijdrage, ook als hij weinig verdient: in 2026 ongeveer € 928 per kwartaal. Voor een student die er een zaakje naast doet, zou dat elk initiatief afremmen. Daarom bestaat het statuut van student-zelfstandige: zolang je weinig verdient, betaal je niets of veel minder.</p>
+    <p>Daar staat tegenover dat je zelf weinig of geen sociale rechten opbouwt, zoals pensioen. Je blijft wel verzekerd via je ouders, bijvoorbeeld bij het ziekenfonds.</p>
+
+    <h2>Hoe werken de grenzen?</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Netto belastbaar inkomen 2026</th><th>Wat je betaalt</th></tr></thead>
+      <tbody>
+        <tr><td>Minder dan € 8.687,04</td><td>Niets</td></tr>
+        <tr><td>€ 8.687,04 tot € 17.374,08</td><td>20,5% op het deel boven € 8.687,04</td></tr>
+        <tr><td>Vanaf € 17.374,08</td><td>Je bent zelfstandige in hoofdberoep: 20,5% op alles, met een minimum</td></tr>
+      </tbody>
+    </table></div>
+    <p>Je betaalt dus nooit 20,5% op je hele inkomen zolang je student-zelfstandige bent, enkel op het stuk boven de eerste grens. Bovenop de bijdrage rekent je fonds nog <strong>beheerskosten</strong> aan: 3% tot 4,45% van je bijdrage.</p>
+    <div class="note">De grens gaat over je <strong>netto belastbaar inkomen</strong>, dus ná het <a href="#forfait">forfait van 30%</a>. Daarom begin je pas bij ongeveer € 12.410 omzet sociale bijdragen te betalen, niet bij € 8.687.</div>
+
+    <h2>Voorlopig en definitief</h2>
+    <p>Je fonds weet in het begin niet hoeveel je zal verdienen. Daarom betaal je eerst <strong>voorlopige</strong> kwartaalbijdragen (voor een student-zelfstandige in 2026 forfaitair ± € 98,51 per kwartaal, zonder beheerskosten). Verwacht je onder € 8.687,04 netto te blijven, dan vraag je een <strong>vrijstelling</strong> aan. Dat gebeurt niet automatisch.</p>
+    <p>Pas als de fiscus je echte inkomen doorgeeft, meestal één tot twee jaar later, volgt de <strong>definitieve afrekening</strong>. Heb je te weinig betaald, dan moet je bijbetalen. Heb je te veel betaald, dan krijg je geld terug.</p>
+
+    <h2>Tips</h2>
+    <ul>
+      <li>Schat je inkomen eerlijk in. Vraag je een vrijstelling aan en verdien je toch meer, dan volgt later een rekening.</li>
+      <li>Betaalde sociale bijdragen zijn zelf aftrekbaar. Ze verlagen je inkomen voor de personenbelasting.</li>
+    </ul>
+    <p class="src">Bronnen: <a href="https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sociaal-beleid-vorm-geven/zelfstandigen/bijdragennota_2026_tabel_nl.pdf">RSVZ bijdragen 2026</a> · <a href="https://www.vlaio.be/nl/begeleiding-advies/start/student-zelfstandige/statuut-van-student-zelfstandige">VLAIO statuut student-zelfstandige</a></p>
+  </div>
+  <aside class="you" data-you="sb"></aside>
+</div></article>
+
+<article data-view="personenbelasting" class="band doc" hidden><div class="wrap">
+  <div>
+    <a class="back" href="#grenzen">← Terug naar je grenzen</a>
+    <h1>Personenbelasting</h1>
+    <p class="intro">De winst van je eenmanszaak is gewoon jouw inkomen. Daarop betaal je personenbelasting, maar het eerste stuk, de belastingvrije som, blijft onbelast.</p>
+
+    <h2>Wat is het?</h2>
+    <p>Personenbelasting is de belasting op het inkomen van een persoon. Bij een eenmanszaak is er geen scheiding tussen jou en je zaak: de winst wordt bij jouw inkomen geteld. Vanaf 18 jaar dien je elk jaar zelf een aangifte in. Voor je inkomsten van 2026 doe je dat in 2027 (aanslagjaar 2027).</p>
+
+    <h2>De belastingvrije som</h2>
+    <p>Iedereen heeft recht op een stuk inkomen waarop geen belasting betaald wordt. Voor inkomsten 2026 is dat <strong>€ 11.550</strong>. Dat bedrag is hoger dan je op veel sites ziet (€ 11.180): de hervorming van de personenbelasting (wet van 15 juli 2026) heeft het opgetrokken, en het stijgt de komende jaren nog verder.</p>
+    <p>Blijft je netto belastbaar inkomen onder € 11.550, dan betaal je geen personenbelasting.</p>
+
+    <h2>Hoe wordt de belasting berekend?</h2>
+    <p>België werkt met schijven. Elk stuk van je inkomen wordt belast tegen het tarief van zijn schijf:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Schijf (inkomsten 2026)</th><th>Tarief</th></tr></thead>
+      <tbody>
+        <tr><td>€ 0 tot € 16.720</td><td class="n">25%</td></tr>
+        <tr><td>€ 16.720 tot € 29.510</td><td class="n">40%</td></tr>
+        <tr><td>€ 29.510 tot € 51.070</td><td class="n">45%</td></tr>
+        <tr><td>Boven € 51.070</td><td class="n">50%</td></tr>
+      </tbody>
+    </table></div>
+    <p>De belastingvrije som werkt niet als een aftrek van je inkomen. De fiscus berekent eerst de belasting op je hele inkomen en trekt er dan 25% van € 11.550 (= € 2.887,50) af. Daarna komt de <strong>gemeentebelasting</strong> erbij: een percentage van die federale belasting, meestal 6 tot 8%.</p>
+    <div class="note">Ook hier telt je <strong>netto belastbaar inkomen</strong>: omzet min handelsgoederen, min sociale bijdragen, min het <a href="#forfait">forfait</a>. Voor een student zonder handelsgoederen begint de belasting pas rond € 17.087 omzet.</div>
+
+    <h2>Goed om te weten</h2>
+    <ul>
+      <li>Vanaf aanslagjaar 2027 krijg je als zelfstandige geen belastingvermeerdering meer als je te weinig vooraf betaald hebt.</li>
+      <li>Fiscaal ten laste zijn van je ouders verandert niets aan jouw eigen belasting. Dat is een aparte regel, zie <a href="#ten-laste">ten laste van je ouders</a>.</li>
+    </ul>
+    <p class="src">Bronnen: <a href="https://www.bdo.be/nl-be/publicaties/news-alerts/2026/kerncijfers-personenbelasting-geindexeerde-bedragen-inkomstenbelastingen-(aj-2025-2026-2027)">BDO kerncijfers AJ 2027</a> · <a href="https://www.liantis.be/nl/hervorming-personenbelasting-wat-verandert-er">Liantis hervorming personenbelasting</a></p>
+  </div>
+  <aside class="you" data-you="pb"></aside>
+</div></article>
+
+<article data-view="ten-laste" class="band doc" hidden><div class="wrap">
+  <div>
+    <a class="back" href="#grenzen">← Terug naar je grenzen</a>
+    <h1>Fiscaal ten laste van je ouders</h1>
+    <p class="intro">Zolang je weinig eigen inkomen hebt, mogen je ouders je "ten laste" nemen en betalen zij minder belasting. Deze grens gaat dus over het voordeel van je ouders, niet over jouw eigen belasting.</p>
+
+    <h2>Wat betekent het?</h2>
+    <p>Ouders die een kind ten laste hebben, krijgen een hogere belastingvrije som en betalen daardoor minder belasting. Voor één kind gaat het om ongeveer € 2.030 extra belastingvrije som, wat hen een paar honderd euro per jaar oplevert. Heb je zelf te veel inkomen, dan verliezen je ouders dat voordeel.</p>
+
+    <h2>De drie voorwaarden</h2>
+    <ol>
+      <li>Je maakt deel uit van hun gezin op 1 januari van het aanslagjaar. Voor je inkomsten van 2026 is dat 1 januari 2027.</li>
+      <li>Je inkomen is geen beroepskost voor je ouders. Je werkt dus niet voor hun zaak.</li>
+      <li>Je <strong>nettobestaansmiddelen</strong> zijn maximaal <strong>€ 12.300</strong>. Sinds 2025 geldt dat bedrag voor alle studenten, ongeacht of je ouders samen of alleen zijn.</li>
+    </ol>
+
+    <h2>Zo bereken je je nettobestaansmiddelen</h2>
+    <p>Dit is een aparte berekening, los van je belastingaangifte:</p>
+    <div class="chain">
+      <div><span>Brutowinst (omzet − handelsgoederen − sociale bijdragen)</span></div>
+      <div><span>+ loon uit een studentenjob, vrijwilligersvergoeding, onderhoudsgeld</span></div>
+      <div><span>− € 7.010 vrijgestelde schijf voor studenten</span></div>
+      <div><span>− 20% kosten (een apart forfait, niet de 30%)</span></div>
+      <div class="em"><span>= nettobestaansmiddelen, maximaal € 12.300</span></div>
+    </div>
+    <p>De vrijgestelde € 7.010 krijg je maar één keer, voor studentenjob en zaak samen. Studietoelage en Groeipakket tellen niet mee.</p>
+    <div class="note">Rekenvoorbeeld: € 22.385 brutowinst − € 7.010 = € 15.375. Daarvan 20% kosten (€ 3.075) eraf geeft precies € 12.300. Hoger dan € 22.385 brutowinst, en je bent niet meer ten laste.</div>
+
+    <h2>Nog niet volledig zeker</h2>
+    <p>De meeste bronnen (KU Leuven, VLAIO) passen de vrijstelling van € 7.010 ook toe op winst als student-zelfstandige. Sommige bronnen vermelden ze enkel voor studentenjobs. Zonder die vrijstelling ligt de grens een stuk lager: maximaal € 15.375 brutowinst. Twijfel je, vraag het na bij de FOD Financiën.</p>
+    <p class="src">Bronnen: <a href="https://www.kuleuven.be/stuvo/werkervaring/studentenjob/wetgeving/belastingen-kind-ten-laste">KU Leuven Stuvo</a> · <a href="https://www.acerta.be/nl/starters/starten/starten-als-student-zelfstandige/de-meest-gestelde-vragen">Acerta</a> · <a href="https://www.securex.be/nl/lex4you/werkgever/themas/aanwerven-arbeidsovereenkomst/bijzondere-overeenkomsten/blijft-de-student-fiscaal-ten-laste-van-zijn-ouders">Securex</a></p>
+  </div>
+  <aside class="you" data-you="tl"></aside>
+</div></article>
+
+<article data-view="statuut" class="band doc" hidden><div class="wrap">
+  <div>
+    <a class="back" href="#grenzen">← Terug naar je grenzen</a>
+    <h1>Statuut en Groeipakket</h1>
+    <p class="intro">Zolang je netto inkomen onder € 17.374,08 blijft, ben je student-zelfstandige en houden je ouders het Groeipakket. Ga je erboven, dan word je zelfstandige in hoofdberoep en verlies je allebei.</p>
+
+    <h2>Het statuut van student-zelfstandige</h2>
+    <p>Je kan student-zelfstandige zijn als je:</p>
+    <ul>
+      <li>tussen 18 en 25 jaar bent (onder voorwaarden kan je het na je 25ste nog even houden);</li>
+      <li>studeert als hoofdactiviteit;</li>
+      <li>het statuut aanvraagt bij je sociaal verzekeringsfonds.</li>
+    </ul>
+    <p>Stop je met studeren of volg je de lessen niet meer regelmatig, dan val je ook in hoofdberoep. Verwittig dan meteen je fonds.</p>
+
+    <h2>Wat gebeurt er boven € 17.374,08?</h2>
+    <p>Dan ben je voor de sociale zekerheid een gewone zelfstandige in hoofdberoep:</p>
+    <ul>
+      <li>je betaalt 20,5% sociale bijdragen op je hele netto inkomen, niet enkel op het deel boven een grens;</li>
+      <li>er geldt een minimum van ongeveer € 928 per kwartaal;</li>
+      <li>je ouders verliezen het Groeipakket voor jou.</li>
+    </ul>
+    <div class="note">Die grens is een klif: één euro te veel en je bijdragen springen meteen omhoog. Kom je in de buurt, plan dan je facturen goed.</div>
+
+    <h2>Het Groeipakket (Vlaanderen)</h2>
+    <p>Tot en met de maand waarin je 18 wordt, krijgen je ouders het Groeipakket zonder voorwaarden. Van 18 tot 25 jaar loopt het verder als je studeert en niet te veel werkt. Je mag:</p>
+    <ul>
+      <li>als zelfstandige werken, maar niet in hoofdberoep (dus onder € 17.374,08 netto);</li>
+      <li>maximaal 650 uur per jaar werken met een studentenovereenkomst;</li>
+      <li>maximaal 80 uur per maand werken met een gewone arbeidsovereenkomst.</li>
+    </ul>
+    <p>Woon je in Brussel of Wallonië, dan gelden andere regels.</p>
+    <p class="src">Bronnen: <a href="https://www.vlaanderen.be/vlaams-groeipakket-behouden-voor-wie-werkt-en-studeert">Vlaams Groeipakket</a> · <a href="https://www.vlaio.be/nl/begeleiding-advies/start/student-zelfstandige/statuut-van-student-zelfstandige">VLAIO</a> · <a href="https://www.partena-professional.be/nl/starten-als-zelfstandige/statuut/student-zelfstandige">Partena</a></p>
+  </div>
+  <aside class="you" data-you="hb"></aside>
+</div></article>
+
+<article data-view="forfait" class="band doc" hidden><div class="wrap">
+  <div>
+    <a class="back" href="#grenzen">← Terug naar je grenzen</a>
+    <h1>Het forfait</h1>
+    <p class="intro">Het forfait is een vast bedrag aan kosten dat je mag aftrekken zonder één bonnetje te tonen: 30% van je winst, met een maximum van € 6.070. Het verlaagt je netto inkomen, en daardoor schuiven al je grenzen op.</p>
+
+    <h2>Waarom bestaat het?</h2>
+    <p>Elke zelfstandige maakt kosten om zijn werk te doen: gereedschap, werkkledij, gsm, laptop, verplaatsingen. Die kosten mag je aftrekken van je inkomen. Maar alles bijhouden en bewijzen is veel werk. Daarom mag je ook kiezen voor een vast percentage: het forfait.</p>
+
+    <h2>Hoe werkt het?</h2>
+    <div class="chain">
+      <div><span>Omzet (excl. btw)</span></div>
+      <div><span>− handelsgoederen (spullen die je aankoopt en doorverkoopt)</span></div>
+      <div><span>− betaalde sociale bijdragen</span></div>
+      <div><span>= brutowinst</span></div>
+      <div><span>− forfait: 30% van de brutowinst, maximaal € 6.070</span></div>
+      <div class="em"><span>= netto belastbaar inkomen</span></div>
+    </div>
+    <p>Het maximum van € 6.070 bereik je bij een brutowinst van € 20.233,33. Daarboven blijft het forfait € 6.070.</p>
+
+    <h2>Forfait of werkelijke kosten?</h2>
+    <ul>
+      <li>Je kiest één van de twee. Je kan ze <strong>niet combineren</strong>: kies je het forfait, dan tellen je bonnetjes voor gereedschap of kledij niet meer.</li>
+      <li>Het forfait wordt <strong>automatisch</strong> toegepast als je in je aangifte geen werkelijke kosten invult.</li>
+      <li>Werkelijke kosten zijn pas interessanter als ze hoger zijn dan 30% van je brutowinst.</li>
+      <li>Je kan elk jaar opnieuw kiezen.</li>
+    </ul>
+
+    <h2>Handelsgoederen zijn iets anders</h2>
+    <p>Koop je iets aan om het door te verkopen of te plaatsen bij een klant (een lamp, een kraan, tegels), dan is dat een handelsgoed. Dat trek je altijd af, ook als je het forfait gebruikt. Wat je zelf gebruikt om te werken (een boormachine, een schroevendraaier, je werkbroek), zit in het forfait.</p>
+
+    <h2>Waarom het forfait je grenzen verschuift</h2>
+    <p>Sociale bijdragen, personenbelasting en je statuut kijken allemaal naar je netto belastbaar inkomen, dus ná het forfait. Een student zonder handelsgoederen betaalt daardoor pas sociale bijdragen vanaf ongeveer € 12.410 omzet, in plaats van € 8.687.</p>
+    <div class="note">Uitzondering: voor <a href="#ten-laste">fiscaal ten laste van je ouders</a> telt het 30%-forfait niet. Daar geldt een aparte aftrek van 20%.</div>
+    <p class="src">Bronnen: <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/beroepsinkomen">FOD Financiën beroepsinkomen</a> · <a href="https://www.acerta.be/nl/zelfstandigen/verloning/beroepskosten">Acerta beroepskosten</a> · <a href="https://www.cultuurloket.be/kennisbank/personenbelasting-de-belasting-die-je-als-individu-betaalt/hoe-ga-je-als-zelfstandige-om-met-beroepskosten">Cultuurloket</a></p>
+  </div>
+  <aside class="you" data-you="fo"></aside>
+</div></article>
+</main>
 
 <footer class="band"><div class="wrap">Bedragen voor inkomstenjaar 2026 (aanslagjaar 2027), stand 30 november 2026. Dit is een schatting, geen fiscaal advies. Twijfel je, vraag het na bij je sociaal verzekeringsfonds of een boekhouder.</div></footer>
 
@@ -196,19 +428,19 @@ function omzetFor(key,target,s){
   return hi;
 }
 const LIM=[
- {id:'sb',t:'Sociale bijdragen',key:'N',lim:G.sbLow,on:'netto belastbaar inkomen',
+ {id:'sb',pg:'sociale-bijdragen',t:'Sociale bijdragen',key:'N',lim:G.sbLow,on:'netto belastbaar inkomen',
   ok:'Je betaalt geen sociale bijdragen. Vraag de vrijstelling zelf aan bij je sociaal verzekeringsfonds, anders betaal je toch voorlopige bijdragen.',
   over:r=>`Je betaalt 20,5% op het deel boven € 8.687,04. Dat is ongeveer ${eur(r.sb)} voor 2026.`,
   src:['RSVZ','https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sociaal-beleid-vorm-geven/zelfstandigen/bijdragennota_2026_tabel_nl.pdf']},
- {id:'pb',t:'Personenbelasting',key:'N',lim:G.bvs,on:'netto belastbaar inkomen',
+ {id:'pb',pg:'personenbelasting',t:'Personenbelasting',key:'N',lim:G.bvs,on:'netto belastbaar inkomen',
   ok:'Je netto inkomen blijft binnen de belastingvrije som. Je betaalt geen personenbelasting.',
   over:r=>`Je betaalt ongeveer ${eur(r.fed+r.gem)} belasting (federaal ${eur(r.fed)} + gemeente ${eur(r.gem)}).`,
   src:['BDO kerncijfers AJ 2027','https://www.bdo.be/nl-be/publicaties/news-alerts/2026/kerncijfers-personenbelasting-geindexeerde-bedragen-inkomstenbelastingen-(aj-2025-2026-2027)']},
- {id:'tl',t:'Fiscaal ten laste van je ouders',key:'nbm',lim:G.nbm,on:'nettobestaansmiddelen',home:true,
+ {id:'tl',pg:'ten-laste',t:'Fiscaal ten laste van je ouders',key:'nbm',lim:G.nbm,on:'nettobestaansmiddelen',home:true,
   ok:'Je ouders houden hun belastingvoordeel voor jou (een hogere belastingvrije som).',
   over:()=>'Je ouders verliezen hun belastingvoordeel voor jou. Dat kost hen enkele honderden euro per jaar. Jouw eigen belasting verandert niet.',
   src:['KU Leuven Stuvo','https://www.kuleuven.be/stuvo/werkervaring/studentenjob/wetgeving/belastingen-kind-ten-laste']},
- {id:'hb',t:'Statuut en Groeipakket',key:'N',lim:G.sbHigh,on:'netto belastbaar inkomen',
+ {id:'hb',pg:'statuut',t:'Statuut en Groeipakket',key:'N',lim:G.sbHigh,on:'netto belastbaar inkomen',
   ok:'Je blijft student-zelfstandige en je ouders houden het Groeipakket.',
   over:()=>'Je wordt zelfstandige in hoofdberoep: volle sociale bijdragen (minstens ± € 928 per kwartaal) en geen Groeipakket meer.',
   src:['Vlaams Groeipakket','https://www.vlaanderen.be/vlaams-groeipakket-behouden-voor-wie-werkt-en-studeert']}
@@ -238,12 +470,39 @@ function render(){
     return`<article class="card${x.na?' off':''}"><div class="head"><h3>${l.t}</h3><span class="pill ${cls}">${lab}</span></div>
     ${x.na?'<p>Je woont niet bij je ouders, dus deze grens speelt niet.</p>':`<div class="meter${x.hit?' over':''}"><i style="width:${fillp}%"></i></div>
     <dl class="facts"><dt>Grens (${l.on})</dt><dd>${eur2(l.lim)}</dd><dt>Jij nu</dt><dd>${eur(x.val)}</dd><dt>In omzet</dt><dd>${eur(x.at)}</dd><dt>Ruimte</dt><dd>${room}</dd></dl>
-    <p>${x.hit?l.over(r):l.ok}</p>`}<div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
+    <p>${x.hit?l.over(r):l.ok}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
   const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen',-r.sb],['= Brutowinst',r.bw,1],[`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['− Personenbelasting + gemeente',-(r.fed+r.gem)],['= Je houdt over',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
   $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(v)}</td></tr>`).join('');
   $('homeY').setAttribute('aria-pressed',s.home);$('homeN').setAttribute('aria-pressed',!s.home);
+  you(r,L,s);
   try{localStorage.setItem('szgrens',JSON.stringify(st))}catch(e){}
 }
+function you(r,L,s){
+  const at=id=>L.find(l=>l.id===id);
+  const box=(k,head,rows,txt)=>{const el=document.querySelector(`[data-you="${k}"]`);if(!el)return;
+    el.innerHTML=`<h3>Voor jou</h3><p>Met ${eur(s.omzet)} omzet${s.goods?` en ${eur(s.goods)} handelsgoederen`:''}.</p><dl class="facts">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>${txt}</p><a class="more" href="#grenzen">Omzet aanpassen →</a>`};
+  const room=x=>x.hit?`${eur(s.omzet-x.at)} erboven`:`nog ${eur(x.at-s.omzet)}`;
+  const sb=at('sb'),pb=at('pb'),tl=at('tl'),hb=at('hb');
+  box('sb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbLow)],['Grens in omzet',eur(sb.at)],['Ruimte',room(sb)],['Sociale bijdragen',eur(r.sb)]],
+    sb.hit?`Je betaalt 20,5% op ${eur(Math.min(r.N,G.sbHigh)-G.sbLow)} (het deel boven de grens).`:'Je zit onder de grens: geen sociale bijdragen, als je de vrijstelling aanvraagt.');
+  box('pb','',[['Netto belastbaar',eur(r.N)],['Belastingvrije som',eur(G.bvs)],['Grens in omzet',eur(pb.at)],['Ruimte',room(pb)],['Federale belasting',eur(r.fed)],['Gemeentebelasting',eur(r.gem)]],
+    pb.hit?`Totaal ongeveer ${eur(r.fed+r.gem)} belasting voor 2026.`:'Je netto inkomen valt binnen de belastingvrije som: geen belasting.');
+  box('tl','',s.home?[['Brutowinst',eur(r.bw)],['− vrijgestelde schijf',eur(Math.min(r.bw,G.vrij))],['− 20% kosten',eur(Math.max(0,r.bw-G.vrij)*G.nbmPct)],['Nettobestaansmiddelen',eur(r.nbm)],['Grens',eur(G.nbm)],['Ruimte',room(tl)]]:[],
+    !s.home?'Je woont niet bij je ouders, dus deze grens speelt voor jou niet.':tl.hit?'Je ouders kunnen je niet meer ten laste nemen.':'Je ouders kunnen je ten laste blijven nemen.');
+  box('hb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbHigh)],['Grens in omzet',eur(hb.at)],['Ruimte',room(hb)]],
+    hb.hit?'Je valt in hoofdberoep: volle bijdragen en geen Groeipakket meer.':'Je blijft student-zelfstandige en je ouders houden het Groeipakket.');
+  box('fo','',[['Brutowinst',eur(r.bw)],['Forfait (30%)',eur(r.f)],['Netto belastbaar',eur(r.N)]],
+    r.f>=G.forfMax-0.5?'Je zit aan het maximum van € 6.070.':`Je mag ${eur(r.f)} kosten aftrekken zonder bewijs. Zonder forfait zou je netto inkomen ${eur(r.bw)} zijn.`);
+}
+function route(){
+  const h=location.hash.slice(1);const views=[...document.querySelectorAll('[data-view]')];
+  const v=views.some(x=>x.dataset.view===h)?h:'grenzen';
+  views.forEach(x=>x.hidden=x.dataset.view!==v);
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+  const cur=document.querySelector('.tabs a[aria-current=page]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
 function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=String(st.fee);$('gem').value=String(st.gem).replace('.',',')}
 $('omzet').addEventListener('input',e=>{st.omzet=num(e.target.value);render()});
 $('omzet').addEventListener('blur',fill);
@@ -255,7 +514,7 @@ $('gem').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(
 $('homeY').addEventListener('click',()=>{st.home=true;render()});
 $('homeN').addEventListener('click',()=>{st.home=false;render()});
 $('reset').addEventListener('click',()=>{st={...DEF};fill();render()});
-fill();render();
+fill();render();route();
 }
 </script>
 </body>
