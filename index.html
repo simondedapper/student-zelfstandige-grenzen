@@ -40,7 +40,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 input[type=range]{width:100%;margin-top:10px;accent-color:var(--pink);height:28px}
 select{width:100%;min-height:44px;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{min-height:44px;border:0;background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button{min-height:44px;border:0;background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;padding:6px 10px;line-height:1.25}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .reset{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:44px;padding:0 14px;font:500 15px Inter,sans-serif;cursor:pointer}
 .kicker{font-size:15px;color:var(--soft);margin:0 0 6px}
@@ -167,6 +167,12 @@ footer{font-size:14px;color:var(--soft)}
         <label for="goods">Handelsgoederen</label>
         <div class="money"><span>€</span><input id="goods" inputmode="decimal" autocomplete="off"></div>
         <div class="hint">Spullen die je aankoopt en doorverkoopt (bv. een lamp die je plaatst). Geen kledij of gereedschap: dat zit in het forfait. <a href="#forfait">Wat is het verschil?</a></div>
+      </div>
+      <div class="field">
+        <label id="costL">Kosten</label>
+        <div class="seg" role="group" aria-labelledby="costL"><button type="button" id="costF">Wettelijk kostenforfait</button><button type="button" id="costR">Ik geef mijn kosten zelf aan</button></div>
+        <div class="money" id="costBox" style="margin-top:8px"><span>€</span><input id="costs" inputmode="decimal" autocomplete="off" aria-label="Werkelijke beroepskosten 2026"></div>
+        <div class="hint" id="costHint"></div>
       </div>
       <div class="field">
         <label for="paidMode">Sociale bijdragen betaald in 2026</label>
@@ -474,7 +480,7 @@ footer{font-size:14px;color:var(--soft)}
 {
 const G={voorl:98.51,sbLow:8687.04,sbHigh:17374.08,rate:.205,bvs:11550,nbm:12300,vrij:7010,nbmPct:.2,forf:.3,forfMax:6070};
 const FUNDS={none:0,acerta:.0305,xerius:.0305,liantis:.0395,securex:.041,ander:.0425};
-const DEF={omzet:15000,goods:0,home:true,fund:'none',paidMode:'vrij',paid:0};
+const DEF={omzet:15000,goods:0,home:true,fund:'none',paidMode:'vrij',paid:0,costMode:'forf',costs:0};
 const eur=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(v));
 const eur2=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',minimumFractionDigits:2}).format(v);
 const num=s=>{const v=parseFloat(String(s).replace(/\./g,'').replace(',','.'));return isFinite(v)&&v>0?v:0};
@@ -486,12 +492,12 @@ function calc(O,s){
   const base=Math.max(0,O-s.goods),bk=1+(FUNDS[s.fund]||0);
   // Afgetrokken in 2026: enkel wat je in 2026 effectief aan je fonds betaalt
   const paid=s.paidMode==='voorl'?4*G.voorl*bk:s.paidMode==='ander'?s.paid:0;
-  const bw=Math.max(0,base-paid),f=Math.min(G.forf*bw,G.forfMax),N=bw-f;
+  const bw=Math.max(0,base-paid),real=s.costMode==='real',f=real?Math.min(s.costs,bw):Math.min(G.forf*bw,G.forfMax),N=bw-f;
   // Definitieve bijdrage 2026 (afrekening ± 2 jaar later), berekend op het netto inkomen van 2026
   const hb=N>=G.sbHigh,sb=(hb?G.rate*N:Math.max(0,N-G.sbLow)*G.rate)*bk,settle=sb-paid;
   const t=.25*Math.min(N,16720)+.4*Math.min(Math.max(N-16720,0),29510-16720)+.45*Math.min(Math.max(N-29510,0),51070-29510)+.5*Math.max(N-51070,0);
   const fed=Math.max(0,t-.25*G.bvs),gem=0;
-  const nbm=Math.max(0,bw-G.vrij)*(1-G.nbmPct);
+  const nbm=real?Math.max(0,bw-s.costs-G.vrij):Math.max(0,bw-G.vrij)*(1-G.nbmPct);
   return{O,base,paid,sb,settle,hb,bw,f,N,fed,gem,nbm,net:base-sb-fed-gem};
 }
 function omzetFor(key,target,s){
@@ -543,9 +549,11 @@ function render(){
     ${x.na?'<p>Je woont niet bij je ouders, dus deze grens speelt niet.</p>':`<div class="meter${x.hit?' over':''}"><i style="width:${fillp}%"></i></div>
     <dl class="facts"><dt>Grens (${l.on})</dt><dd>${eur2(l.lim)}</dd><dt>Jij nu</dt><dd>${eur(x.val)}</dd><dt>In omzet</dt><dd>${eur(x.at)}</dd><dt>Ruimte</dt><dd>${room}</dd></dl>
     <p>${x.hit?l.over(r,s):(typeof l.ok==='function'?l.ok(s,r):l.ok)}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
-  const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen betaald in 2026',-r.paid],['= Brutowinst',r.bw,1],[`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],[r.settle>=0?'  waarvan nog te betalen bij afrekening (± 2028)':'  terug te krijgen bij afrekening (± 2028)',Math.abs(r.settle)],['− Personenbelasting (federaal)',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
+  const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen betaald in 2026',-r.paid],['= Brutowinst',r.bw,1],[s.costMode==='real'?'− Werkelijke beroepskosten':`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],[r.settle>=0?'  waarvan nog te betalen bij afrekening (± 2028)':'  terug te krijgen bij afrekening (± 2028)',Math.abs(r.settle)],['− Personenbelasting (federaal)',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
   $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(Math.abs(v))}</td></tr>`).join('');
   $('paidBox').hidden=s.paidMode!=='ander';
+  const rc=s.costMode==='real';$('costF').setAttribute('aria-pressed',!rc);$('costR').setAttribute('aria-pressed',rc);$('costBox').hidden=!rc;
+  $('costHint').innerHTML=rc?'Je werkelijke beroepskosten voor 2026: gereedschap, werkkledij, gsm, verplaatsingen … Je hebt voor alles een bewijsstuk nodig, en het 30%-forfait vervalt. Handelsgoederen en sociale bijdragen vul je hier niet in.':'30% van je brutowinst, maximaal € 6.070, zonder bewijsstukken. Dit krijg je automatisch als je geen kosten aangeeft. <a href="#forfait">Meer over het forfait</a>';
   $('homeY').setAttribute('aria-pressed',s.home);$('homeN').setAttribute('aria-pressed',!s.home);
   you(r,L,s);
   try{localStorage.setItem('szgrens',JSON.stringify(st))}catch(e){}
@@ -564,6 +572,9 @@ function you(r,L,s){
     !s.home?'Je woont niet bij je ouders, dus deze grens speelt voor jou niet.':tl.hit?'Je ouders kunnen je niet meer ten laste nemen.':'Je ouders kunnen je ten laste blijven nemen.');
   box('hb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbHigh)],['Grens in omzet',eur(hb.at)],['Ruimte',room(hb)]],
     LIM[3].ok&&hb.hit?LIM[3].over(r,s):LIM[3].ok(s));
+  const fo30=Math.min(G.forf*r.bw,G.forfMax);
+  if(s.costMode==='real'){box('fo','',[['Brutowinst',eur(r.bw)],['Werkelijke kosten',eur(r.f)],['Forfait zou zijn',eur(fo30)],['Netto belastbaar',eur(r.N)]],
+    r.f>=fo30?`Je werkelijke kosten liggen ${eur(r.f-fo30)} hoger dan het forfait: aangeven loont, als je alles kan bewijzen.`:`Je werkelijke kosten liggen ${eur(fo30-r.f)} lager dan het forfait. Met het forfait zou je netto inkomen lager uitkomen.`);return}
   box('fo','',[['Brutowinst',eur(r.bw)],['Forfait (30%)',eur(r.f)],['Netto belastbaar',eur(r.N)]],
     r.f>=G.forfMax-0.5?'Je zit aan het maximum van € 6.070.':`Je mag ${eur(r.f)} kosten aftrekken zonder bewijs. Zonder forfait zou je netto inkomen ${eur(r.bw)} zijn.`);
 }
@@ -576,7 +587,7 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('paidMode').value=['vrij','voorl','ander'].includes(st.paidMode)?st.paidMode:'vrij';$('paid').value=st.paid?Math.round(st.paid).toLocaleString('nl-BE'):''}
+function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('paidMode').value=['vrij','voorl','ander'].includes(st.paidMode)?st.paidMode:'vrij';$('paid').value=st.paid?Math.round(st.paid).toLocaleString('nl-BE'):'';$('costs').value=st.costs?Math.round(st.costs).toLocaleString('nl-BE'):''}
 $('omzet').addEventListener('input',e=>{st.omzet=num(e.target.value);render()});
 $('omzet').addEventListener('blur',fill);
 $('slide').addEventListener('input',e=>{st.omzet=+e.target.value;$('omzet').value=st.omzet.toLocaleString('nl-BE');render()});
@@ -587,6 +598,10 @@ $('paidMode').addEventListener('change',e=>{st.paidMode=e.target.value;render()}
 $('paid').addEventListener('input',e=>{st.paid=num(e.target.value);render()});
 $('paid').addEventListener('blur',fill);
 $('homeY').addEventListener('click',()=>{st.home=true;render()});
+$('costF').addEventListener('click',()=>{st.costMode='forf';render()});
+$('costR').addEventListener('click',()=>{st.costMode='real';render();$('costs').focus()});
+$('costs').addEventListener('input',e=>{st.costs=num(e.target.value);render()});
+$('costs').addEventListener('blur',fill);
 $('homeN').addEventListener('click',()=>{st.home=false;render()});
 $('reset').addEventListener('click',()=>{st={...DEF};fill();render()});
 fill();render();route();
