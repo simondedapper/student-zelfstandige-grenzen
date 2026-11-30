@@ -166,6 +166,12 @@ footer{font-size:14px;color:var(--soft)}
         <div class="hint">Spullen die je aankoopt en doorverkoopt (bv. een lamp die je plaatst). Geen kledij of gereedschap: dat zit in het forfait. <a href="#forfait">Wat is het verschil?</a></div>
       </div>
       <div class="field">
+        <label for="paidMode">Sociale bijdragen betaald in 2026</label>
+        <select id="paidMode"><option value="vrij">Vrijstelling aangevraagd – € 0</option><option value="voorl">Voorlopige bijdrage – 4 × € 98,51</option><option value="ander">Ander bedrag</option></select>
+        <div class="money" id="paidBox" style="margin-top:8px"><span>€</span><input id="paid" inputmode="decimal" autocomplete="off" aria-label="Betaald in 2026"></div>
+        <div class="hint">Alleen wat je in 2026 effectief aan je fonds betaalt, trek je af voor 2026. Je definitieve bijdrage volgt ± 2 jaar later.</div>
+      </div>
+      <div class="field">
         <label id="homeL">Woon je bij je ouders?</label>
         <div class="seg" role="group" aria-labelledby="homeL"><button type="button" id="homeY">Ja</button><button type="button" id="homeN">Nee</button></div>
       </div>
@@ -201,7 +207,7 @@ footer{font-size:14px;color:var(--soft)}
       <li>Het 30%-forfait wordt automatisch toegepast als je geen werkelijke kosten aangeeft. Je kan het niet combineren met werkelijke kosten.</li>
       <li>Je sociale bijdragen, personenbelasting en statuut worden getoetst op je netto belastbaar inkomen, dus ná het forfait.</li>
       <li>Fiscaal ten laste is een aparte toets: brutowinst − € 7.010 vrijstelling − 20% kosten, maximaal € 12.300.</li>
-      <li>We trekken de sociale bijdragen van hetzelfde jaar af. In werkelijkheid betaal je voorlopige bijdragen en volgt een afrekening later.</li>
+      <li>Voor 2026 trek je alleen de sociale bijdragen af die je in 2026 effectief betaalt (bij een vrijstelling € 0). Je definitieve bijdrage voor 2026 wordt ± 2 jaar later berekend op je netto inkomen van 2026; het verschil betaal je dan bij of krijg je terug.</li>
       <li>Nog niet meegerekend: een studentenjob, werkelijke beroepskosten, btw-plicht.</li>
     </ul>
     <p style="margin-top:14px">Bronnen: <a href="https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sociaal-beleid-vorm-geven/zelfstandigen/bijdragennota_2026_tabel_nl.pdf">RSVZ bijdragen 2026</a> · <a href="https://www.bdo.be/nl-be/publicaties/news-alerts/2026/kerncijfers-personenbelasting-geindexeerde-bedragen-inkomstenbelastingen-(aj-2025-2026-2027)">BDO kerncijfers AJ 2027</a> · <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/beroepsinkomen">FOD Financiën forfait</a> · <a href="https://www.kuleuven.be/stuvo/werkervaring/studentenjob/wetgeving/belastingen-kind-ten-laste">KU Leuven ten laste</a> · <a href="https://www.vlaanderen.be/vlaams-groeipakket-behouden-voor-wie-werkt-en-studeert">Vlaams Groeipakket</a></p>
@@ -237,6 +243,7 @@ footer{font-size:14px;color:var(--soft)}
     <h2>Voorlopig en definitief</h2>
     <p>Je fonds weet in het begin niet hoeveel je zal verdienen. Daarom betaal je eerst <strong>voorlopige</strong> kwartaalbijdragen (voor een student-zelfstandige in 2026 forfaitair ± € 98,51 per kwartaal, zonder beheerskosten). Verwacht je onder € 8.687,04 netto te blijven, dan vraag je een <strong>vrijstelling</strong> aan. Dat gebeurt niet automatisch.</p>
     <p>Pas als de fiscus je echte inkomen doorgeeft, meestal één tot twee jaar later, volgt de <strong>definitieve afrekening</strong>. Heb je te weinig betaald, dan moet je bijbetalen. Heb je te veel betaald, dan krijg je geld terug.</p>
+    <p>Belangrijk voor je belastingen en het <a href="#forfait">forfait</a>: voor 2026 trek je alleen af wat je <strong>in 2026 effectief betaald</strong> hebt. Een bijbetaling die pas in 2028 komt, trek je af in 2028. Heb je een vrijstelling, dan trek je voor 2026 dus niets af.</p>
 
     <h2>Tips</h2>
     <ul>
@@ -273,7 +280,7 @@ footer{font-size:14px;color:var(--soft)}
       </tbody>
     </table></div>
     <p>De belastingvrije som werkt niet als een aftrek van je inkomen. De fiscus berekent eerst de belasting op je hele inkomen en trekt er dan 25% van € 11.550 (= € 2.887,50) af. Daarna komt de <strong>gemeentebelasting</strong> erbij: een percentage van die federale belasting, meestal 6 tot 8%.</p>
-    <div class="note">Ook hier telt je <strong>netto belastbaar inkomen</strong>: omzet min handelsgoederen, min sociale bijdragen, min het <a href="#forfait">forfait</a>. Voor een student zonder handelsgoederen begint de belasting pas rond € 17.087 omzet.</div>
+    <div class="note">Ook hier telt je <strong>netto belastbaar inkomen</strong>: omzet min handelsgoederen, min sociale bijdragen, min het <a href="#forfait">forfait</a>. Voor een student zonder handelsgoederen begint de belasting pas rond € 16.500 omzet.</div>
 
     <h2>Goed om te weten</h2>
     <ul>
@@ -342,7 +349,7 @@ footer{font-size:14px;color:var(--soft)}
       <li>er geldt een minimum van ongeveer € 928 per kwartaal;</li>
       <li>je ouders verliezen het Groeipakket voor jou.</li>
     </ul>
-    <div class="note">Die grens is een klif. Net eronder betaal je 20,5% op ongeveer € 8.687 (het deel boven de eerste grens), net erboven 20,5% op alles: je bijdragen springen in één keer van ± € 1.780 naar ± € 3.560. Voor een student zonder handelsgoederen betekent dat: wie net over ± € 25.225 omzet gaat, houdt ongeveer € 1.780 minder over, en pas rond € 29.000 omzet haal je dat weer in. Kom je in de buurt, plan dan je facturen goed.</div>
+    <div class="note">Die grens is een klif. Net eronder betaal je 20,5% op ongeveer € 8.687 (het deel boven de eerste grens), net erboven 20,5% op alles: je bijdragen springen in één keer van ± € 1.780 naar ± € 3.560. Voor een student zonder handelsgoederen die een vrijstelling heeft, betekent dat: wie net over ± € 23.444 omzet gaat, houdt ongeveer € 1.780 minder over, en pas rond € 28.300 omzet haal je dat weer in. Kom je in de buurt, plan dan je facturen goed.</div>
 
     <h2>Het Groeipakket (Vlaanderen)</h2>
     <p>Tot en met de maand waarin je 18 wordt, krijgen je ouders het Groeipakket zonder voorwaarden. Van 18 tot 25 jaar loopt het verder als je studeert en niet te veel werkt. Je mag:</p>
@@ -370,7 +377,7 @@ footer{font-size:14px;color:var(--soft)}
     <div class="chain">
       <div><span>Omzet (excl. btw)</span></div>
       <div><span>− handelsgoederen (spullen die je aankoopt en doorverkoopt)</span></div>
-      <div><span>− betaalde sociale bijdragen</span></div>
+      <div><span>− sociale bijdragen die je in dat jaar effectief betaald hebt</span></div>
       <div><span>= brutowinst</span></div>
       <div><span>− forfait: 30% van de brutowinst, maximaal € 6.070</span></div>
       <div class="em"><span>= netto belastbaar inkomen</span></div>
@@ -412,9 +419,9 @@ footer{font-size:14px;color:var(--soft)}
 
 <script>
 {
-const G={sbLow:8687.04,sbHigh:17374.08,rate:.205,bvs:11550,nbm:12300,vrij:7010,nbmPct:.2,forf:.3,forfMax:6070};
+const G={voorl:98.51,sbLow:8687.04,sbHigh:17374.08,rate:.205,bvs:11550,nbm:12300,vrij:7010,nbmPct:.2,forf:.3,forfMax:6070};
 const FUNDS={none:0,acerta:.0305,xerius:.0305,liantis:.0395,securex:.041,ander:.0425};
-const DEF={omzet:15000,goods:0,home:true,fund:'none',gem:7};
+const DEF={omzet:15000,goods:0,home:true,fund:'none',gem:7,paidMode:'vrij',paid:0};
 const eur=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(v));
 const eur2=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',minimumFractionDigits:2}).format(v);
 const num=s=>{const v=parseFloat(String(s).replace(/\./g,'').replace(',','.'));return isFinite(v)&&v>0?v:0};
@@ -424,18 +431,15 @@ try{const s=JSON.parse(localStorage.getItem('szgrens')||'null');if(s)st={...DEF,
 
 function calc(O,s){
   const base=Math.max(0,O-s.goods),bk=1+(FUNDS[s.fund]||0);
-  const nOf=sb=>{const bw=Math.max(0,base-sb);const f=Math.min(G.forf*bw,G.forfMax);return{bw,f,N:bw-f}};
-  // Stap 1: bijdragen als student-zelfstandige (wat je in 2026 betaalt en aftrekt)
-  const sbStud=N=>N<G.sbLow?0:G.rate*(N-G.sbLow)*bk;
-  let lo=0,hi=base;
-  for(let i=0;i<80;i++){const m=(lo+hi)/2;if(sbStud(nOf(m).N)>m)lo=m;else hi=m}
-  const {bw,f,N}=nOf(lo);
-  // Stap 2: boven de grens ben je zelfstandige in hoofdberoep: 20,5% op je HELE netto inkomen
-  const hb=N>=G.sbHigh,sbS=lo,sb=hb?G.rate*N*bk:sbS;
+  // Afgetrokken in 2026: enkel wat je in 2026 effectief aan je fonds betaalt
+  const paid=s.paidMode==='voorl'?4*G.voorl*bk:s.paidMode==='ander'?s.paid:0;
+  const bw=Math.max(0,base-paid),f=Math.min(G.forf*bw,G.forfMax),N=bw-f;
+  // Definitieve bijdrage 2026 (afrekening ± 2 jaar later), berekend op het netto inkomen van 2026
+  const hb=N>=G.sbHigh,sb=(hb?G.rate*N:Math.max(0,N-G.sbLow)*G.rate)*bk,settle=sb-paid;
   const t=.25*Math.min(N,16720)+.4*Math.min(Math.max(N-16720,0),29510-16720)+.45*Math.min(Math.max(N-29510,0),51070-29510)+.5*Math.max(N-51070,0);
   const fed=Math.max(0,t-.25*G.bvs),gem=fed*s.gem/100;
   const nbm=Math.max(0,bw-G.vrij)*(1-G.nbmPct);
-  return{O,base,sb,sbS,hb,bw,f,N,fed,gem,nbm,net:base-sb-fed-gem};
+  return{O,base,paid,sb,settle,hb,bw,f,N,fed,gem,nbm,net:base-sb-fed-gem};
 }
 function omzetFor(key,target,s){
   let lo=s.goods,hi=s.goods+120000;
@@ -457,7 +461,7 @@ const LIM=[
   src:['KU Leuven Stuvo','https://www.kuleuven.be/stuvo/werkervaring/studentenjob/wetgeving/belastingen-kind-ten-laste']},
  {id:'hb',pg:'statuut',t:'Statuut en Groeipakket',key:'N',lim:G.sbHigh,on:'netto belastbaar inkomen',
   ok:'Je blijft student-zelfstandige en je ouders houden het Groeipakket.',
-  over:r=>`Je wordt zelfstandige in hoofdberoep: 20,5% sociale bijdragen op je héle netto inkomen (± ${eur(r.sb)}) en geen Groeipakket meer.`,
+  over:()=>'Je bent zelfstandige in hoofdberoep, daardoor krijgen je ouders geen Groeipakket meer voor jou.',
   src:['Vlaams Groeipakket','https://www.vlaanderen.be/vlaams-groeipakket-behouden-voor-wie-werkt-en-studeert']}
 ];
 
@@ -477,7 +481,7 @@ function render(){
     $('headline').innerHTML=`Nog <em>${eur(next.at-s.omzet)}</em> omzet`;
     $('subline').textContent=`Tot ${eur(next.at)} omzet blijf je onder deze grens.`+(L.some(l=>l.hit)?` Je bent al over: ${L.filter(l=>l.hit).map(l=>l.t.toLowerCase()).join(', ')}.`:' Je zit nu onder alle grenzen.');}
   else{$('kick').textContent='Alle grenzen overschreden';$('headline').innerHTML=`<em>${eur(s.omzet-L[L.length-1].at)}</em> boven de laatste grens`;$('subline').textContent='Je valt in hoofdberoep. Bekijk de kaarten hieronder.'}
-  $('keep').innerHTML=[['Netto belastbaar',r.N],['Sociale bijdragen',r.sb],['Belasting',r.fed+r.gem],['Je houdt over',r.net]].map(([k,v])=>`<div>${k}<strong>${eur(v)}</strong></div>`).join('');
+  $('keep').innerHTML=[['Netto belastbaar',r.N],['Sociale bijdragen 2026',r.sb],['Belasting',r.fed+r.gem],['Je houdt over',r.net]].map(([k,v])=>`<div>${k}<strong>${eur(v)}</strong></div>`).join('');
   $('cards').innerHTML=LIM.map(l=>{const x=L.find(y=>y.id===l.id);
     const cls=x.na?'na':x.hit?'over':x.near?'near':'';const lab=x.na?'Niet van toepassing':x.hit?'Overschreden':x.near?'Bijna':'Onder de grens';
     const fillp=Math.min(100,x.val/l.lim*100);
@@ -486,8 +490,9 @@ function render(){
     ${x.na?'<p>Je woont niet bij je ouders, dus deze grens speelt niet.</p>':`<div class="meter${x.hit?' over':''}"><i style="width:${fillp}%"></i></div>
     <dl class="facts"><dt>Grens (${l.on})</dt><dd>${eur2(l.lim)}</dd><dt>Jij nu</dt><dd>${eur(x.val)}</dd><dt>In omzet</dt><dd>${eur(x.at)}</dd><dt>Ruimte</dt><dd>${room}</dd></dl>
     <p>${x.hit?l.over(r):l.ok}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
-  const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen',-r.sb],['= Brutowinst',r.bw,1],[`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['− Personenbelasting + gemeente',-(r.fed+r.gem)],['= Je houdt over',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
+  const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen betaald in 2026',-r.paid],['= Brutowinst',r.bw,1],[`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],[r.settle>=0?'  waarvan nog te betalen bij afrekening (± 2028)':'  terug te krijgen bij afrekening (± 2028)',Math.abs(r.settle)],['− Personenbelasting + gemeente',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
   $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(v)}</td></tr>`).join('');
+  $('paidBox').hidden=s.paidMode!=='ander';
   $('homeY').setAttribute('aria-pressed',s.home);$('homeN').setAttribute('aria-pressed',!s.home);
   you(r,L,s);
   try{localStorage.setItem('szgrens',JSON.stringify(st))}catch(e){}
@@ -505,7 +510,7 @@ function you(r,L,s){
   box('tl','',s.home?[['Brutowinst',eur(r.bw)],['− vrijgestelde schijf',eur(Math.min(r.bw,G.vrij))],['− 20% kosten',eur(Math.max(0,r.bw-G.vrij)*G.nbmPct)],['Nettobestaansmiddelen',eur(r.nbm)],['Grens',eur(G.nbm)],['Ruimte',room(tl)]]:[],
     !s.home?'Je woont niet bij je ouders, dus deze grens speelt voor jou niet.':tl.hit?'Je ouders kunnen je niet meer ten laste nemen.':'Je ouders kunnen je ten laste blijven nemen.');
   box('hb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbHigh)],['Grens in omzet',eur(hb.at)],['Ruimte',room(hb)]],
-    hb.hit?'Je valt in hoofdberoep: volle bijdragen en geen Groeipakket meer.':'Je blijft student-zelfstandige en je ouders houden het Groeipakket.');
+    hb.hit?'Je bent zelfstandige in hoofdberoep, daardoor krijgen je ouders geen Groeipakket meer voor jou.':'Je blijft student-zelfstandige en je ouders houden het Groeipakket.');
   box('fo','',[['Brutowinst',eur(r.bw)],['Forfait (30%)',eur(r.f)],['Netto belastbaar',eur(r.N)]],
     r.f>=G.forfMax-0.5?'Je zit aan het maximum van € 6.070.':`Je mag ${eur(r.f)} kosten aftrekken zonder bewijs. Zonder forfait zou je netto inkomen ${eur(r.bw)} zijn.`);
 }
@@ -518,13 +523,16 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('gem').value=String(st.gem).replace('.',',')}
+function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('gem').value=String(st.gem).replace('.',',');$('paidMode').value=['vrij','voorl','ander'].includes(st.paidMode)?st.paidMode:'vrij';$('paid').value=st.paid?Math.round(st.paid).toLocaleString('nl-BE'):''}
 $('omzet').addEventListener('input',e=>{st.omzet=num(e.target.value);render()});
 $('omzet').addEventListener('blur',fill);
 $('slide').addEventListener('input',e=>{st.omzet=+e.target.value;$('omzet').value=st.omzet.toLocaleString('nl-BE');render()});
 $('goods').addEventListener('input',e=>{st.goods=num(e.target.value);render()});
 $('goods').addEventListener('blur',fill);
 $('fee').addEventListener('change',e=>{st.fund=e.target.value;render()});
+$('paidMode').addEventListener('change',e=>{st.paidMode=e.target.value;render()});
+$('paid').addEventListener('input',e=>{st.paid=num(e.target.value);render()});
+$('paid').addEventListener('blur',fill);
 $('gem').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));st.gem=isFinite(v)&&v>=0?v:0;render()});
 $('homeY').addEventListener('click',()=>{st.home=true;render()});
 $('homeN').addEventListener('click',()=>{st.home=false;render()});
