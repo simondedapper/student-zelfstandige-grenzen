@@ -42,6 +42,8 @@ select{width:100%;min-height:44px;font:16px Inter,sans-serif;border:1px solid va
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{min-height:44px;border:0;background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;padding:6px 10px;line-height:1.25}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.warn{display:flex;gap:8px;align-items:flex-start;margin-top:8px;color:var(--ink)}
+.warn b{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--pink);color:var(--bg);font-size:12px;line-height:1;margin-top:1px}
 .reset{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:44px;padding:0 14px;font:500 15px Inter,sans-serif;cursor:pointer}
 .kicker{font-size:15px;color:var(--soft);margin:0 0 6px}
 .big{font-size:clamp(34px,5vw,60px);font-weight:700}
@@ -559,7 +561,8 @@ function render(){
   $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(Math.abs(v))}</td></tr>`).join('');
   $('paidBox').hidden=s.paidMode!=='ander';
   const rc=s.costMode==='real';$('costF').setAttribute('aria-pressed',!rc);$('costR').setAttribute('aria-pressed',rc);$('costBox').hidden=!rc;
-  $('costHint').innerHTML=rc?'Je werkelijke beroepskosten voor 2026: gereedschap, werkkledij, gsm, verplaatsingen … Je hebt voor alles een bewijsstuk nodig, en het 30%-forfait vervalt. Handelsgoederen en sociale bijdragen vul je hier niet in.':'30% van je brutowinst, maximaal € 6.070, zonder bewijsstukken. Dit krijg je automatisch als je geen kosten aangeeft. <a href="#forfait">Meer over het forfait</a>';
+  const fo30=Math.min(G.forf*r.bw,G.forfMax);
+  $('costHint').innerHTML=rc?'Je werkelijke beroepskosten voor 2026: gereedschap, werkkledij, gsm, verplaatsingen … Je moet ze allemaal kunnen bewijzen. Dat loont pas als ze hoger zijn dan het forfait waar je recht op hebt, want je kan niet beide gebruiken. Handelsgoederen en sociale bijdragen vul je hier niet in.'+(s.costs>0&&s.costs<fo30?`<span class="warn"><b aria-hidden="true">!</b>Het forfait is voor jou ${eur(fo30)}, ${eur(fo30-s.costs)} meer dan je werkelijke kosten. Het is beter om het forfait te gebruiken. <a href="#forfait">Waarom? Lees hier</a></span>`:''):'30% van je brutowinst, maximaal € 6.070, zonder bewijsstukken. Dit krijg je automatisch als je geen kosten aangeeft. <a href="#forfait">Meer over het forfait</a>';
   $('homeY').setAttribute('aria-pressed',s.home);$('homeN').setAttribute('aria-pressed',!s.home);
   you(r,L,s);
   try{localStorage.setItem('szgrens',JSON.stringify(st))}catch(e){}
