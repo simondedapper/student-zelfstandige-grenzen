@@ -172,7 +172,7 @@ footer{font-size:14px;color:var(--soft)}
         <label for="paidMode">Sociale bijdragen betaald in 2026</label>
         <select id="paidMode"><option value="vrij">Vrijstelling aangevraagd – € 0</option><option value="voorl">Voorlopige bijdrage – 4 × € 98,51</option><option value="ander">Ander bedrag</option></select>
         <div class="money" id="paidBox" style="margin-top:8px"><span>€</span><input id="paid" inputmode="decimal" autocomplete="off" aria-label="Betaald in 2026"></div>
-        <div class="hint">Alleen wat je in 2026 effectief aan je fonds betaalt, trek je af voor 2026. Je definitieve bijdrage volgt ± 2 jaar later.</div>
+        <div class="hint">Wat je in 2026 effectief aan je fonds betaalt, trek je af voor 2026, ook als je het later terugkrijgt. Je definitieve bijdrage volgt ± 2 jaar later. Bij "Ander bedrag": tel enkel je voorlopige bijdragen voor 2026 mee, dan klopt de afrekening.</div>
       </div>
       <div class="field">
         <label id="homeL">Woon je bij je ouders?</label>
@@ -241,7 +241,7 @@ footer{font-size:14px;color:var(--soft)}
     <h2>Voorlopig en definitief</h2>
     <p>Je fonds weet in het begin niet hoeveel je zal verdienen. Daarom betaal je eerst <strong>voorlopige</strong> kwartaalbijdragen (voor een student-zelfstandige in 2026 forfaitair ± € 98,51 per kwartaal, zonder beheerskosten). Verwacht je onder € 8.687,04 netto te blijven, dan vraag je een <strong>vrijstelling</strong> aan. Dat gebeurt niet automatisch.</p>
     <p>Pas als de fiscus je echte inkomen doorgeeft, meestal één tot twee jaar later, volgt de <strong>definitieve afrekening</strong>. Heb je te weinig betaald, dan moet je bijbetalen. Heb je te veel betaald, dan krijg je geld terug.</p>
-    <p>Belangrijk voor je belastingen en het <a href="#forfait">forfait</a>: voor 2026 trek je alleen af wat je <strong>in 2026 effectief betaald</strong> hebt. Een bijbetaling die pas in 2028 komt, trek je af in 2028. Heb je een vrijstelling, dan trek je voor 2026 dus niets af.</p>
+    <p>Belangrijk voor je belastingen en het <a href="#forfait">forfait</a>: voor 2026 trek je alleen af wat je <strong>in 2026 effectief betaald</strong> hebt. Een bijbetaling die pas in 2028 komt, trek je af in 2028. Heb je een vrijstelling, dan trek je voor 2026 dus niets af. Betaalde je voorlopige bijdragen maar blijf je uiteindelijk onder € 8.687,04, dan mag je ze voor 2026 toch aftrekken; bij de afrekening krijg je ze terug, en dat bedrag geef je aan als inkomen in het jaar dat je het ontvangt.</p>
 
     <h2>Tips</h2>
     <ul>
@@ -446,8 +446,8 @@ function omzetFor(key,target,s){
 }
 const LIM=[
  {id:'sb',pg:'sociale-bijdragen',t:'Sociale bijdragen',key:'N',lim:G.sbLow,on:'netto belastbaar inkomen',
-  ok:'Je betaalt geen sociale bijdragen. Vraag de vrijstelling zelf aan bij je sociaal verzekeringsfonds, anders betaal je toch voorlopige bijdragen.',
-  over:r=>r.hb?`Je bent zelfstandige in hoofdberoep: je betaalt 20,5% op je héle netto inkomen, ongeveer ${eur(r.sb)} voor 2026.`:`Je betaalt 20,5% op het deel boven € 8.687,04. Dat is ongeveer ${eur(r.sb)} voor 2026.`,
+  ok:(s,r)=>r.paid>0?`Je definitieve bijdrage voor 2026 is € 0. De ${eur(r.paid)} die je in 2026 betaalde, krijg je terug bij de afrekening (± 2028). Je mag ze wel aftrekken voor 2026; wat je terugkrijgt, geef je aan als inkomen in het jaar dat je het ontvangt.`:'Je betaalt geen sociale bijdragen. Vraag de vrijstelling zelf aan bij je sociaal verzekeringsfonds, anders betaal je toch voorlopige bijdragen.',
+  over:r=>r.hb?`Je bent zelfstandige in hoofdberoep: je betaalt 20,5% op je héle netto inkomen, ongeveer ${eur(r.sb)} voor 2026.`+(r.settle>=0.5?` Je betaalde in 2026 al ${eur(r.paid)}, dus bij de afrekening (± 2028) betaal je nog ${eur(r.settle)} bij.`:r.settle<=-0.5?` Je betaalde in 2026 al ${eur(r.paid)}, dus bij de afrekening (± 2028) krijg je ${eur(-r.settle)} terug.`:''):`Je betaalt 20,5% op het deel boven € 8.687,04. Dat is ongeveer ${eur(r.sb)} voor 2026.`+(r.settle>=0.5?` Je betaalde in 2026 al ${eur(r.paid)}, dus bij de afrekening (± 2028) betaal je nog ${eur(r.settle)} bij.`:r.settle<=-0.5?` Je betaalde in 2026 al ${eur(r.paid)}, dus bij de afrekening (± 2028) krijg je ${eur(-r.settle)} terug.`:''),
   src:['RSVZ','https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sociaal-beleid-vorm-geven/zelfstandigen/bijdragennota_2026_tabel_nl.pdf']},
  {id:'pb',pg:'personenbelasting',t:'Personenbelasting',key:'N',lim:G.bvs,on:'netto belastbaar inkomen',
   ok:'Je netto inkomen blijft binnen de belastingvrije som. Je betaalt geen personenbelasting.',
@@ -487,7 +487,7 @@ function render(){
     return`<article class="card${x.na?' off':''}"><div class="head"><h3>${l.t}</h3><span class="pill ${cls}">${lab}</span></div>
     ${x.na?'<p>Je woont niet bij je ouders, dus deze grens speelt niet.</p>':`<div class="meter${x.hit?' over':''}"><i style="width:${fillp}%"></i></div>
     <dl class="facts"><dt>Grens (${l.on})</dt><dd>${eur2(l.lim)}</dd><dt>Jij nu</dt><dd>${eur(x.val)}</dd><dt>In omzet</dt><dd>${eur(x.at)}</dd><dt>Ruimte</dt><dd>${room}</dd></dl>
-    <p>${x.hit?l.over(r,s):(typeof l.ok==='function'?l.ok(s):l.ok)}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
+    <p>${x.hit?l.over(r,s):(typeof l.ok==='function'?l.ok(s,r):l.ok)}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
   const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen betaald in 2026',-r.paid],['= Brutowinst',r.bw,1],[`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],[r.settle>=0?'  waarvan nog te betalen bij afrekening (± 2028)':'  terug te krijgen bij afrekening (± 2028)',Math.abs(r.settle)],['− Personenbelasting (federaal)',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
   $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(v)}</td></tr>`).join('');
   $('paidBox').hidden=s.paidMode!=='ander';
@@ -501,8 +501,8 @@ function you(r,L,s){
     el.innerHTML=`<h3>Voor jou</h3><p>Met ${eur(s.omzet)} omzet${s.goods?` en ${eur(s.goods)} handelsgoederen`:''}.</p><dl class="facts">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>${txt}</p><a class="more" href="#grenzen">Omzet aanpassen →</a>`};
   const room=x=>x.hit?`${eur(s.omzet-x.at)} erboven`:`nog ${eur(x.at-s.omzet)}`;
   const sb=at('sb'),pb=at('pb'),tl=at('tl'),hb=at('hb');
-  box('sb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbLow)],['Grens in omzet',eur(sb.at)],['Ruimte',room(sb)],['Sociale bijdragen',eur(r.sb)]],
-    r.hb?`Je zit boven € 17.374,08 en bent dus zelfstandige in hoofdberoep: 20,5% op je héle netto inkomen van ${eur(r.N)}.`:sb.hit?`Je betaalt 20,5% op ${eur(r.N-G.sbLow)} (het deel boven de grens).`:'Je zit onder de grens: geen sociale bijdragen, als je de vrijstelling aanvraagt.');
+  box('sb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbLow)],['Grens in omzet',eur(sb.at)],['Ruimte',room(sb)],['Definitieve bijdrage 2026',eur(r.sb)],...(r.paid>0?[['Al betaald in 2026',eur(r.paid)],[r.settle>=0?'Bijbetalen ± 2028':'Terug ± 2028',eur(Math.abs(r.settle))]]:[])],
+    r.hb?`Je zit boven € 17.374,08 en bent dus zelfstandige in hoofdberoep: 20,5% op je héle netto inkomen van ${eur(r.N)}.`:sb.hit?`Je betaalt 20,5% op ${eur(r.N-G.sbLow)} (het deel boven de grens).`:r.paid>0?`Je zit onder de grens: je definitieve bijdrage is € 0 en je krijgt de ${eur(r.paid)} die je betaalde terug.`:'Je zit onder de grens: geen sociale bijdragen, als je de vrijstelling aanvraagt.');
   box('pb','',[['Netto belastbaar',eur(r.N)],['Belastingvrije som',eur(G.bvs)],['Grens in omzet',eur(pb.at)],['Ruimte',room(pb)],['Federale belasting',eur(r.fed)]],
     pb.hit?`Ongeveer ${eur(r.fed)} federale personenbelasting voor 2026.`:'Je netto inkomen valt binnen de belastingvrije som: geen belasting.');
   box('tl','',s.home?[['Brutowinst',eur(r.bw)],['− vrijgestelde schijf',eur(Math.min(r.bw,G.vrij))],['− 20% kosten',eur(Math.max(0,r.bw-G.vrij)*G.nbmPct)],['Nettobestaansmiddelen',eur(r.nbm)],['Grens',eur(G.nbm)],['Ruimte',room(tl)]]:[],
