@@ -171,8 +171,8 @@ footer{font-size:14px;color:var(--soft)}
       </div>
       <div class="field">
         <label for="fee">Beheerskosten sociaal verzekeringsfonds</label>
-        <select id="fee"><option value="0">Niet meerekenen</option><option value="0.0305">3,05%</option><option value="0.04">4%</option><option value="0.0445">4,45%</option></select>
-        <div class="hint">Elk fonds rekent 3% tot 4,45% bovenop je sociale bijdragen.</div>
+        <select id="fee"><option value="none">Niet meerekenen</option><option value="acerta">Acerta – 3,05%</option><option value="xerius">Xerius – 3,05%</option><option value="liantis">Liantis – ± 3,95%</option><option value="securex">Securex – ± 4,10%</option><option value="ander">Ander fonds – ± 4,25%</option></select>
+        <div class="hint">Een percentage bovenop je sociale bijdragen. Acerta en Xerius zijn bevestigd. Voor Liantis en Securex spreken de bronnen elkaar tegen; we rekenen met het hoogste percentage.</div>
       </div>
       <div class="field">
         <label for="gem">Gemeentebelasting (%)</label>
@@ -231,7 +231,7 @@ footer{font-size:14px;color:var(--soft)}
         <tr><td>Vanaf € 17.374,08</td><td>Je bent zelfstandige in hoofdberoep: 20,5% op alles, met een minimum</td></tr>
       </tbody>
     </table></div>
-    <p>Je betaalt dus nooit 20,5% op je hele inkomen zolang je student-zelfstandige bent, enkel op het stuk boven de eerste grens. Bovenop de bijdrage rekent je fonds nog <strong>beheerskosten</strong> aan: 3% tot 4,45% van je bijdrage.</p>
+    <p>Je betaalt dus nooit 20,5% op je hele inkomen zolang je student-zelfstandige bent, enkel op het stuk boven de eerste grens. Bovenop de bijdrage rekent je fonds nog <strong>beheerskosten</strong> aan: 3% tot 4,45% van je bijdrage. Acerta en Xerius rekenen 3,05%, de laagste op de markt; de duurste fondsen zitten rond 4,25%. Zolang je geen bijdragen betaalt, betaal je ook geen beheerskosten.</p>
     <div class="note">De grens gaat over je <strong>netto belastbaar inkomen</strong>, dus ná het <a href="#forfait">forfait van 30%</a>. Daarom begin je pas bij ongeveer € 12.410 omzet sociale bijdragen te betalen, niet bij € 8.687.</div>
 
     <h2>Voorlopig en definitief</h2>
@@ -413,7 +413,8 @@ footer{font-size:14px;color:var(--soft)}
 <script>
 {
 const G={sbLow:8687.04,sbHigh:17374.08,rate:.205,bvs:11550,nbm:12300,vrij:7010,nbmPct:.2,forf:.3,forfMax:6070};
-const DEF={omzet:15000,goods:0,home:true,fee:0,gem:7};
+const FUNDS={none:0,acerta:.0305,xerius:.0305,liantis:.0395,securex:.041,ander:.0425};
+const DEF={omzet:15000,goods:0,home:true,fund:'none',gem:7};
 const eur=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(v));
 const eur2=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',minimumFractionDigits:2}).format(v);
 const num=s=>{const v=parseFloat(String(s).replace(/\./g,'').replace(',','.'));return isFinite(v)&&v>0?v:0};
@@ -422,7 +423,7 @@ let st={...DEF};
 try{const s=JSON.parse(localStorage.getItem('szgrens')||'null');if(s)st={...DEF,...s}}catch(e){}
 
 function calc(O,s){
-  const base=Math.max(0,O-s.goods),bk=1+s.fee;
+  const base=Math.max(0,O-s.goods),bk=1+(FUNDS[s.fund]||0);
   const nOf=sb=>{const bw=Math.max(0,base-sb);const f=Math.min(G.forf*bw,G.forfMax);return{bw,f,N:bw-f}};
   const sbOf=N=>N<G.sbLow?0:(N<G.sbHigh?G.rate*(N-G.sbLow):G.rate*N)*bk;
   let lo=0,hi=base;
@@ -514,13 +515,13 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=String(st.fee);$('gem').value=String(st.gem).replace('.',',')}
+function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('gem').value=String(st.gem).replace('.',',')}
 $('omzet').addEventListener('input',e=>{st.omzet=num(e.target.value);render()});
 $('omzet').addEventListener('blur',fill);
 $('slide').addEventListener('input',e=>{st.omzet=+e.target.value;$('omzet').value=st.omzet.toLocaleString('nl-BE');render()});
 $('goods').addEventListener('input',e=>{st.goods=num(e.target.value);render()});
 $('goods').addEventListener('blur',fill);
-$('fee').addEventListener('change',e=>{st.fee=+e.target.value;render()});
+$('fee').addEventListener('change',e=>{st.fund=e.target.value;render()});
 $('gem').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));st.gem=isFinite(v)&&v>=0?v:0;render()});
 $('homeY').addEventListener('click',()=>{st.home=true;render()});
 $('homeN').addEventListener('click',()=>{st.home=false;render()});
