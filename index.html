@@ -180,11 +180,6 @@ footer{font-size:14px;color:var(--soft)}
         <select id="fee"><option value="none">Niet meerekenen</option><option value="acerta">Acerta – 3,05%</option><option value="xerius">Xerius – 3,05%</option><option value="liantis">Liantis – ± 3,95%</option><option value="securex">Securex – ± 4,10%</option><option value="ander">Ander fonds – ± 4,25%</option></select>
         <div class="hint">Een percentage bovenop je sociale bijdragen. Acerta en Xerius zijn bevestigd. Voor Liantis en Securex spreken de bronnen elkaar tegen; we rekenen met het hoogste percentage.</div>
       </div>
-      <div class="field">
-        <label for="gem">Gemeentebelasting (%)</label>
-        <div class="money"><input id="gem" inputmode="decimal" autocomplete="off" style="padding-left:12px"><span>%</span></div>
-        <div class="hint">Verschilt per gemeente, meestal 6 tot 8%.</div>
-      </div>
       <button type="button" class="reset" id="reset">Voorbeeld terugzetten</button>
       <div class="hint">Het voorbeeld is een student met € 15.000 omzet die thuis woont.</div>
     </section>
@@ -279,7 +274,7 @@ footer{font-size:14px;color:var(--soft)}
         <tr><td>Boven € 51.070</td><td class="n">50%</td></tr>
       </tbody>
     </table></div>
-    <p>De belastingvrije som werkt niet als een aftrek van je inkomen. De fiscus berekent eerst de belasting op je hele inkomen en trekt er dan 25% van € 11.550 (= € 2.887,50) af. Daarna komt de <strong>gemeentebelasting</strong> erbij: een percentage van die federale belasting, meestal 6 tot 8%.</p>
+    <p>De belastingvrije som werkt niet als een aftrek van je inkomen. De fiscus berekent eerst de belasting op je hele inkomen en trekt er dan 25% van € 11.550 (= € 2.887,50) af. Daarna komt de <strong>gemeentebelasting</strong> erbij: een percentage van die federale belasting, meestal 6 tot 8%. Die rekent deze site (nog) niet mee.</p>
     <div class="note">Ook hier telt je <strong>netto belastbaar inkomen</strong>: omzet min handelsgoederen, min sociale bijdragen, min het <a href="#forfait">forfait</a>. Voor een student zonder handelsgoederen begint de belasting pas rond € 16.500 omzet.</div>
 
     <h2>Goed om te weten</h2>
@@ -421,7 +416,7 @@ footer{font-size:14px;color:var(--soft)}
 {
 const G={voorl:98.51,sbLow:8687.04,sbHigh:17374.08,rate:.205,bvs:11550,nbm:12300,vrij:7010,nbmPct:.2,forf:.3,forfMax:6070};
 const FUNDS={none:0,acerta:.0305,xerius:.0305,liantis:.0395,securex:.041,ander:.0425};
-const DEF={omzet:15000,goods:0,home:true,fund:'none',gem:7,paidMode:'vrij',paid:0};
+const DEF={omzet:15000,goods:0,home:true,fund:'none',paidMode:'vrij',paid:0};
 const eur=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(v));
 const eur2=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',minimumFractionDigits:2}).format(v);
 const num=s=>{const v=parseFloat(String(s).replace(/\./g,'').replace(',','.'));return isFinite(v)&&v>0?v:0};
@@ -437,7 +432,7 @@ function calc(O,s){
   // Definitieve bijdrage 2026 (afrekening ± 2 jaar later), berekend op het netto inkomen van 2026
   const hb=N>=G.sbHigh,sb=(hb?G.rate*N:Math.max(0,N-G.sbLow)*G.rate)*bk,settle=sb-paid;
   const t=.25*Math.min(N,16720)+.4*Math.min(Math.max(N-16720,0),29510-16720)+.45*Math.min(Math.max(N-29510,0),51070-29510)+.5*Math.max(N-51070,0);
-  const fed=Math.max(0,t-.25*G.bvs),gem=fed*s.gem/100;
+  const fed=Math.max(0,t-.25*G.bvs),gem=0;
   const nbm=Math.max(0,bw-G.vrij)*(1-G.nbmPct);
   return{O,base,paid,sb,settle,hb,bw,f,N,fed,gem,nbm,net:base-sb-fed-gem};
 }
@@ -453,7 +448,7 @@ const LIM=[
   src:['RSVZ','https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sociaal-beleid-vorm-geven/zelfstandigen/bijdragennota_2026_tabel_nl.pdf']},
  {id:'pb',pg:'personenbelasting',t:'Personenbelasting',key:'N',lim:G.bvs,on:'netto belastbaar inkomen',
   ok:'Je netto inkomen blijft binnen de belastingvrije som. Je betaalt geen personenbelasting.',
-  over:r=>`Je betaalt ongeveer ${eur(r.fed+r.gem)} belasting (federaal ${eur(r.fed)} + gemeente ${eur(r.gem)}).`,
+  over:r=>`Je betaalt ongeveer ${eur(r.fed)} federale personenbelasting voor 2026.`,
   src:['BDO kerncijfers AJ 2027','https://www.bdo.be/nl-be/publicaties/news-alerts/2026/kerncijfers-personenbelasting-geindexeerde-bedragen-inkomstenbelastingen-(aj-2025-2026-2027)']},
  {id:'tl',pg:'ten-laste',t:'Fiscaal ten laste van je ouders',key:'nbm',lim:G.nbm,on:'nettobestaansmiddelen',home:true,
   ok:'Je ouders houden hun belastingvoordeel voor jou (een hogere belastingvrije som).',
@@ -481,7 +476,7 @@ function render(){
     $('headline').innerHTML=`Nog <em>${eur(next.at-s.omzet)}</em> omzet`;
     $('subline').textContent=`Tot ${eur(next.at)} omzet blijf je onder deze grens.`+(L.some(l=>l.hit)?` Je bent al over: ${L.filter(l=>l.hit).map(l=>l.t.toLowerCase()).join(', ')}.`:' Je zit nu onder alle grenzen.');}
   else{$('kick').textContent='Alle grenzen overschreden';$('headline').innerHTML=`<em>${eur(s.omzet-L[L.length-1].at)}</em> boven de laatste grens`;$('subline').textContent='Je valt in hoofdberoep. Bekijk de kaarten hieronder.'}
-  $('keep').innerHTML=[['Netto belastbaar',r.N],['Sociale bijdragen 2026',r.sb],['Belasting',r.fed+r.gem],['Je houdt over',r.net]].map(([k,v])=>`<div>${k}<strong>${eur(v)}</strong></div>`).join('');
+  $('keep').innerHTML=[['Netto belastbaar',r.N],['Sociale bijdragen 2026',r.sb],['Belasting',r.fed],['Je houdt over',r.net]].map(([k,v])=>`<div>${k}<strong>${eur(v)}</strong></div>`).join('');
   $('cards').innerHTML=LIM.map(l=>{const x=L.find(y=>y.id===l.id);
     const cls=x.na?'na':x.hit?'over':x.near?'near':'';const lab=x.na?'Niet van toepassing':x.hit?'Overschreden':x.near?'Bijna':'Onder de grens';
     const fillp=Math.min(100,x.val/l.lim*100);
@@ -490,7 +485,7 @@ function render(){
     ${x.na?'<p>Je woont niet bij je ouders, dus deze grens speelt niet.</p>':`<div class="meter${x.hit?' over':''}"><i style="width:${fillp}%"></i></div>
     <dl class="facts"><dt>Grens (${l.on})</dt><dd>${eur2(l.lim)}</dd><dt>Jij nu</dt><dd>${eur(x.val)}</dd><dt>In omzet</dt><dd>${eur(x.at)}</dd><dt>Ruimte</dt><dd>${room}</dd></dl>
     <p>${x.hit?l.over(r,s):(typeof l.ok==='function'?l.ok(s):l.ok)}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
-  const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen betaald in 2026',-r.paid],['= Brutowinst',r.bw,1],[`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],[r.settle>=0?'  waarvan nog te betalen bij afrekening (± 2028)':'  terug te krijgen bij afrekening (± 2028)',Math.abs(r.settle)],['− Personenbelasting + gemeente',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
+  const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen betaald in 2026',-r.paid],['= Brutowinst',r.bw,1],[`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],[r.settle>=0?'  waarvan nog te betalen bij afrekening (± 2028)':'  terug te krijgen bij afrekening (± 2028)',Math.abs(r.settle)],['− Personenbelasting (federaal)',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
   $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(v)}</td></tr>`).join('');
   $('paidBox').hidden=s.paidMode!=='ander';
   $('homeY').setAttribute('aria-pressed',s.home);$('homeN').setAttribute('aria-pressed',!s.home);
@@ -505,8 +500,8 @@ function you(r,L,s){
   const sb=at('sb'),pb=at('pb'),tl=at('tl'),hb=at('hb');
   box('sb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbLow)],['Grens in omzet',eur(sb.at)],['Ruimte',room(sb)],['Sociale bijdragen',eur(r.sb)]],
     r.hb?`Je zit boven € 17.374,08 en bent dus zelfstandige in hoofdberoep: 20,5% op je héle netto inkomen van ${eur(r.N)}.`:sb.hit?`Je betaalt 20,5% op ${eur(r.N-G.sbLow)} (het deel boven de grens).`:'Je zit onder de grens: geen sociale bijdragen, als je de vrijstelling aanvraagt.');
-  box('pb','',[['Netto belastbaar',eur(r.N)],['Belastingvrije som',eur(G.bvs)],['Grens in omzet',eur(pb.at)],['Ruimte',room(pb)],['Federale belasting',eur(r.fed)],['Gemeentebelasting',eur(r.gem)]],
-    pb.hit?`Totaal ongeveer ${eur(r.fed+r.gem)} belasting voor 2026.`:'Je netto inkomen valt binnen de belastingvrije som: geen belasting.');
+  box('pb','',[['Netto belastbaar',eur(r.N)],['Belastingvrije som',eur(G.bvs)],['Grens in omzet',eur(pb.at)],['Ruimte',room(pb)],['Federale belasting',eur(r.fed)]],
+    pb.hit?`Ongeveer ${eur(r.fed)} federale personenbelasting voor 2026.`:'Je netto inkomen valt binnen de belastingvrije som: geen belasting.');
   box('tl','',s.home?[['Brutowinst',eur(r.bw)],['− vrijgestelde schijf',eur(Math.min(r.bw,G.vrij))],['− 20% kosten',eur(Math.max(0,r.bw-G.vrij)*G.nbmPct)],['Nettobestaansmiddelen',eur(r.nbm)],['Grens',eur(G.nbm)],['Ruimte',room(tl)]]:[],
     !s.home?'Je woont niet bij je ouders, dus deze grens speelt voor jou niet.':tl.hit?'Je ouders kunnen je niet meer ten laste nemen.':'Je ouders kunnen je ten laste blijven nemen.');
   box('hb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbHigh)],['Grens in omzet',eur(hb.at)],['Ruimte',room(hb)]],
@@ -523,7 +518,7 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('gem').value=String(st.gem).replace('.',',');$('paidMode').value=['vrij','voorl','ander'].includes(st.paidMode)?st.paidMode:'vrij';$('paid').value=st.paid?Math.round(st.paid).toLocaleString('nl-BE'):''}
+function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('paidMode').value=['vrij','voorl','ander'].includes(st.paidMode)?st.paidMode:'vrij';$('paid').value=st.paid?Math.round(st.paid).toLocaleString('nl-BE'):''}
 $('omzet').addEventListener('input',e=>{st.omzet=num(e.target.value);render()});
 $('omzet').addEventListener('blur',fill);
 $('slide').addEventListener('input',e=>{st.omzet=+e.target.value;$('omzet').value=st.omzet.toLocaleString('nl-BE');render()});
@@ -533,7 +528,6 @@ $('fee').addEventListener('change',e=>{st.fund=e.target.value;render()});
 $('paidMode').addEventListener('change',e=>{st.paidMode=e.target.value;render()});
 $('paid').addEventListener('input',e=>{st.paid=num(e.target.value);render()});
 $('paid').addEventListener('blur',fill);
-$('gem').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));st.gem=isFinite(v)&&v>=0?v:0;render()});
 $('homeY').addEventListener('click',()=>{st.home=true;render()});
 $('homeN').addEventListener('click',()=>{st.home=false;render()});
 $('reset').addEventListener('click',()=>{st={...DEF};fill();render()});
