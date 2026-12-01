@@ -160,10 +160,10 @@ footer{font-size:14px;color:var(--soft)}
 
     <section id="inp" class="panel">
       <div class="field">
-        <label for="omzet">Omzet 2026 (excl. btw)</label>
+        <label for="omzet">Omzet 2026 (excl. btw en excl. betaalde sociale bijdragen in 2026)</label>
         <div class="money"><span>€</span><input id="omzet" inputmode="decimal" autocomplete="off"></div>
         <input type="range" id="slide" min="0" max="30000" step="50" aria-label="Omzet schuiven">
-        <div class="hint">Alles wat je factureert in 2026, ook wat nog moet komen.</div>
+        <div class="hint">Alles wat je factureert in 2026, ook wat nog moet komen, min de sociale bijdragen die je in 2026 effectief aan je fonds betaalt (met een vrijstelling: niets). <a href="#sociale-bijdragen">Waarom?</a></div>
       </div>
       <div class="field">
         <label for="goods">Handelsgoederen</label>
@@ -175,12 +175,6 @@ footer{font-size:14px;color:var(--soft)}
         <div class="seg" role="group" aria-labelledby="costL"><button type="button" id="costF">Wettelijk kostenforfait</button><button type="button" id="costR">Ik geef mijn kosten zelf aan</button></div>
         <div class="money" id="costBox" style="margin-top:8px"><span>€</span><input id="costs" inputmode="decimal" autocomplete="off" aria-label="Werkelijke beroepskosten 2026"></div>
         <div class="hint" id="costHint"></div>
-      </div>
-      <div class="field">
-        <label for="paidMode">Sociale bijdragen betaald in 2026</label>
-        <select id="paidMode"><option value="vrij">Vrijstelling aangevraagd – € 0</option><option value="voorl">Voorlopige bijdrage – 4 × € 98,51</option><option value="ander">Ander bedrag</option></select>
-        <div class="money" id="paidBox" style="margin-top:8px"><span>€</span><input id="paid" inputmode="decimal" autocomplete="off" aria-label="Betaald in 2026"></div>
-        <div class="hint">Wat je in 2026 effectief aan je fonds betaalt, trek je af voor 2026, ook als je het later terugkrijgt. Je definitieve bijdrage volgt ± 2 jaar later. Bij "Ander bedrag": tel enkel je voorlopige bijdragen voor 2026 mee, dan klopt de afrekening.</div>
       </div>
       <div class="field">
         <label id="homeL">Woon je bij je ouders?</label>
@@ -487,7 +481,7 @@ footer{font-size:14px;color:var(--soft)}
 {
 const G={voorl:98.51,sbLow:8687.04,sbHigh:17374.08,rate:.205,bvs:11550,nbm:12300,vrij:7010,nbmPct:.2,forf:.3,forfMax:6070};
 const FUNDS={none:0,acerta:.0305,xerius:.0305,liantis:.0395,securex:.041,ander:.0425};
-const DEF={omzet:15000,goods:0,home:true,fund:'none',paidMode:'vrij',paid:0,costMode:'forf',costs:0};
+const DEF={omzet:15000,goods:0,home:true,fund:'none',costMode:'forf',costs:0};
 const eur=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(v));
 const eur2=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',minimumFractionDigits:2}).format(v);
 const num=s=>{const v=parseFloat(String(s).replace(/\./g,'').replace(',','.'));return isFinite(v)&&v>0?v:0};
@@ -498,7 +492,7 @@ try{const s=JSON.parse(localStorage.getItem('szgrens')||'null');if(s)st={...DEF,
 function calc(O,s){
   const base=Math.max(0,O-s.goods),bk=1+(FUNDS[s.fund]||0);
   // Afgetrokken in 2026: enkel wat je in 2026 effectief aan je fonds betaalt
-  const paid=s.paidMode==='voorl'?4*G.voorl*bk:s.paidMode==='ander'?s.paid:0;
+  const paid=0; // omzet wordt al ingevuld zonder de in 2026 betaalde sociale bijdragen
   const bw=Math.max(0,base-paid),real=s.costMode==='real',f=real?Math.min(s.costs,bw):Math.min(G.forf*bw,G.forfMax),N=bw-f;
   // Definitieve bijdrage 2026 (afrekening ± 2 jaar later), berekend op het netto inkomen van 2026
   const hb=N>=G.sbHigh,sb=(hb?G.rate*N:Math.max(0,N-G.sbLow)*G.rate)*bk,settle=sb-paid;
@@ -514,8 +508,8 @@ function omzetFor(key,target,s){
 }
 const LIM=[
  {id:'sb',pg:'sociale-bijdragen',t:'Sociale bijdragen',key:'N',lim:G.sbLow,on:'netto belastbaar inkomen',
-  ok:(s,r)=>r.paid>0?`Je definitieve bijdrage voor 2026 is € 0. De ${eur(r.paid)} die je in 2026 betaalde, krijg je terug bij de afrekening (± 2028). Je mag ze wel aftrekken voor 2026; wat je terugkrijgt, geef je aan als inkomen in het jaar dat je het ontvangt.`:'Je betaalt geen sociale bijdragen. Vraag de vrijstelling zelf aan bij je sociaal verzekeringsfonds, anders betaal je toch voorlopige bijdragen.',
-  over:r=>r.hb?`Je bent zelfstandige in hoofdberoep: je betaalt 20,5% op je héle netto inkomen, ongeveer ${eur(r.sb)} voor 2026.`+(r.settle>=0.5?` Je betaalde in 2026 al ${eur(r.paid)}, dus bij de afrekening (± 2028) betaal je nog ${eur(r.settle)} bij.`:r.settle<=-0.5?` Je betaalde in 2026 al ${eur(r.paid)}, dus bij de afrekening (± 2028) krijg je ${eur(-r.settle)} terug.`:''):`Je betaalt 20,5% op het deel boven € 8.687,04. Dat is ongeveer ${eur(r.sb)} voor 2026.`+(r.settle>=0.5?` Je betaalde in 2026 al ${eur(r.paid)}, dus bij de afrekening (± 2028) betaal je nog ${eur(r.settle)} bij.`:r.settle<=-0.5?` Je betaalde in 2026 al ${eur(r.paid)}, dus bij de afrekening (± 2028) krijg je ${eur(-r.settle)} terug.`:''),
+  ok:(s,r)=>r.paid>0?`Je definitieve bijdrage voor 2026 is € 0. De ${eur(r.paid)} die je in 2026 betaalde, krijg je terug bij de afrekening (± 2028). Je mag ze wel aftrekken voor 2026; wat je terugkrijgt, geef je aan als inkomen in het jaar dat je het ontvangt.`:'Je definitieve bijdrage voor 2026 is € 0. Vraag de vrijstelling zelf aan bij je sociaal verzekeringsfonds, anders betaal je toch voorlopige bijdragen. Die krijg je dan pas terug bij de afrekening (± 2028).',
+  over:r=>r.hb?`Je bent zelfstandige in hoofdberoep: je betaalt 20,5% op je héle netto inkomen, ongeveer ${eur(r.sb)} voor 2026.`:`Je betaalt 20,5% op het deel boven € 8.687,04. Dat is ongeveer ${eur(r.sb)} voor 2026.`,
   src:['RSVZ','https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sociaal-beleid-vorm-geven/zelfstandigen/bijdragennota_2026_tabel_nl.pdf']},
  {id:'pb',pg:'personenbelasting',t:'Personenbelasting',key:'N',lim:G.bvs,on:'netto belastbaar inkomen',
   ok:'Je netto inkomen blijft binnen de belastingvrije som. Je betaalt geen personenbelasting.',
@@ -556,9 +550,8 @@ function render(){
     ${x.na?'<p>Je woont niet bij je ouders, dus deze grens speelt niet.</p>':`<div class="meter${x.hit?' over':''}"><i style="width:${fillp}%"></i></div>
     <dl class="facts"><dt>Grens (${l.on})</dt><dd>${eur2(l.lim)}</dd><dt>Jij nu</dt><dd>${eur(x.val)}</dd><dt>In omzet</dt><dd>${eur(x.at)}</dd><dt>Ruimte</dt><dd>${room}</dd></dl>
     <p>${x.hit?l.over(r,s):(typeof l.ok==='function'?l.ok(s,r):l.ok)}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
-  const rows=[['Omzet',s.omzet],['− Handelsgoederen',-s.goods],['− Sociale bijdragen betaald in 2026',-r.paid],['= Brutowinst',r.bw,1],[s.costMode==='real'?'− Werkelijke beroepskosten':`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],[r.settle>=0?'  waarvan nog te betalen bij afrekening (± 2028)':'  terug te krijgen bij afrekening (± 2028)',Math.abs(r.settle)],['− Personenbelasting (federaal)',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
+  const rows=[['Omzet (excl. betaalde sociale bijdragen 2026)',s.omzet],['− Handelsgoederen',-s.goods],['= Brutowinst',r.bw,1],[s.costMode==='real'?'− Werkelijke beroepskosten':`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],['− Personenbelasting (federaal)',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
   $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(Math.abs(v))}</td></tr>`).join('');
-  $('paidBox').hidden=s.paidMode!=='ander';
   const rc=s.costMode==='real';$('costF').setAttribute('aria-pressed',!rc);$('costR').setAttribute('aria-pressed',rc);$('costBox').hidden=!rc;
   const fo30=Math.min(G.forf*r.bw,G.forfMax);
   $('costHint').innerHTML=rc?'Je werkelijke beroepskosten voor 2026: gereedschap, werkkledij, gsm, verplaatsingen … Je moet ze allemaal kunnen bewijzen. Dat loont pas als ze hoger zijn dan het forfait waar je recht op hebt, want je kan niet beide gebruiken. Handelsgoederen en sociale bijdragen vul je hier niet in.'+(s.costs>0&&s.costs<fo30?`<span class="warn"><b aria-hidden="true">!</b><span>Het forfait is voor jou ${eur(fo30)}, ${eur(fo30-s.costs)} meer dan je werkelijke kosten. Het is beter om het forfait te gebruiken. <a href="#forfait">Waarom? Lees hier</a></span></span>`:''):'30% van je brutowinst, maximaal € 6.070, zonder bewijsstukken. Dit krijg je automatisch als je geen kosten aangeeft. <a href="#forfait">Meer over het forfait</a>';
@@ -595,16 +588,13 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('paidMode').value=['vrij','voorl','ander'].includes(st.paidMode)?st.paidMode:'vrij';$('paid').value=st.paid?Math.round(st.paid).toLocaleString('nl-BE'):'';$('costs').value=st.costs?Math.round(st.costs).toLocaleString('nl-BE'):''}
+function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('costs').value=st.costs?Math.round(st.costs).toLocaleString('nl-BE'):''}
 $('omzet').addEventListener('input',e=>{st.omzet=num(e.target.value);render()});
 $('omzet').addEventListener('blur',fill);
 $('slide').addEventListener('input',e=>{st.omzet=+e.target.value;$('omzet').value=st.omzet.toLocaleString('nl-BE');render()});
 $('goods').addEventListener('input',e=>{st.goods=num(e.target.value);render()});
 $('goods').addEventListener('blur',fill);
 $('fee').addEventListener('change',e=>{st.fund=e.target.value;render()});
-$('paidMode').addEventListener('change',e=>{st.paidMode=e.target.value;render()});
-$('paid').addEventListener('input',e=>{st.paid=num(e.target.value);render()});
-$('paid').addEventListener('blur',fill);
 $('homeY').addEventListener('click',()=>{st.home=true;render()});
 $('costF').addEventListener('click',()=>{st.costMode='forf';render()});
 $('costR').addEventListener('click',()=>{st.costMode='real';render();$('costs').focus()});
