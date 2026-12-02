@@ -98,7 +98,6 @@ footer{font-size:14px;color:var(--soft)}
 .tabs a[aria-current=page]{border-bottom-color:var(--pink);font-weight:700}
 [data-view][hidden]{display:none}
 .money[hidden]{display:none}
-.opt{font-weight:400;color:var(--soft);font-size:13px}
 .money input:focus-visible{outline:none}
 .money:focus-within{border-color:var(--pink);box-shadow:0 0 0 2px color-mix(in srgb,var(--pink) 35%,transparent)}
 .more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);padding-top:6px}
@@ -145,14 +144,13 @@ footer{font-size:14px;color:var(--soft)}
   <a href="#ten-laste">Ten laste van je ouders</a>
   <a href="#statuut">Statuut en Groeipakket</a>
   <a href="#forfait">Het forfait</a>
-  <a href="#studentenjob">Studentenjob</a>
 </div></nav>
 <main>
 <div data-view="grenzen">
 <header class="band"><div class="wrap">
   <p class="region">Inkomsten 2026 · Momenteel enkel geldig in Vlaanderen</p>
   <h1>Hoeveel mag je verdienen als student-zelfstandige?</h1>
-  <p class="lede">Vul je omzet van 2026 in, en eventueel je studentenjob. Je ziet meteen waar je staat tegenover de vier grenzen die tellen: sociale bijdragen, personenbelasting, fiscaal ten laste van je ouders en je statuut met Groeipakket. De berekeningen gaan uit van een student die in Vlaanderen woont: in Brussel en Wallonië gelden andere regels voor het Groeipakket.</p>
+  <p class="lede">Vul je omzet van 2026 in. Je ziet meteen waar je staat tegenover de vier grenzen die tellen: sociale bijdragen, personenbelasting, fiscaal ten laste van je ouders en je statuut met Groeipakket. De berekeningen gaan uit van een student die in Vlaanderen woont: in Brussel en Wallonië gelden andere regels voor het Groeipakket.</p>
 
   <div class="first">
     <section id="res" class="panel" aria-live="polite">
@@ -182,13 +180,6 @@ footer{font-size:14px;color:var(--soft)}
         <div class="seg" role="group" aria-labelledby="costL"><button type="button" id="costF">Wettelijk kostenforfait</button><button type="button" id="costR">Ik geef mijn kosten zelf aan</button></div>
         <div class="money" id="costBox" style="margin-top:8px"><span>€</span><input id="costs" inputmode="decimal" autocomplete="off" aria-label="Werkelijke beroepskosten 2026"></div>
         <div class="hint" id="costHint"></div>
-      </div>
-      <div class="field">
-        <label for="loon">Studentenjob in 2026 <span class="opt">(optioneel)</span></label>
-        <div class="money"><span>€</span><input id="loon" inputmode="decimal" autocomplete="off" aria-label="Brutoloon studentenjob 2026"></div>
-        <div class="hint">Je <strong>brutoloon</strong>: het totaal van je loonbrieven van 2026, vóór de 2,71% solidariteitsbijdrage. Heb je enkel je fiche 281.10? Daarop staat je loon al ná die bijdrage: deel het door 0,9729. <a href="#studentenjob">Meer uitleg</a></div>
-        <div class="money" style="margin-top:8px"><span>uur</span><input id="uren" inputmode="numeric" autocomplete="off" aria-label="Gewerkte uren als jobstudent in 2026"></div>
-        <div class="hint" id="urenHint">Je gewerkte uren als jobstudent in 2026. Je teller vind je op Student@work (max. 650 uur aan 2,71%).</div>
       </div>
       <div class="field">
         <label id="homeL">Woon je bij je ouders?</label>
@@ -488,95 +479,15 @@ footer{font-size:14px;color:var(--soft)}
   </div>
   <aside class="you" data-you="fo"></aside>
 </div></article>
-
-<article data-view="studentenjob" class="band doc" hidden><div class="wrap">
-  <div>
-    <a class="back" href="#grenzen">← Terug naar je grenzen</a>
-    <h1>Studentenjob</h1>
-    <p class="intro">Veel student-zelfstandigen werken ook als jobstudent. Dat mag, en de twee worden voor elke grens op een eigen manier samengeteld, of net niet. Hier lees je hoe dat zit voor inkomsten in 2026, voor een student die in Vlaanderen woont.</p>
-
-    <h2>Hoeveel uur mag je werken?</h2>
-    <ul>
-      <li>Je krijgt elk kalenderjaar <strong>650 uur</strong>, voor al je werkgevers samen. De teller start opnieuw op 1 januari; niet gebruikte uren schuiven niet door.</li>
-      <li>Binnen die 650 uur betaal je enkel een <strong>solidariteitsbijdrage van 2,71%</strong> op je brutoloon (je werkgever 5,42%), in plaats van de gewone 13,07% RSZ.</li>
-      <li>Je mag meer werken, maar vanaf het 651ste uur betaal je de gewone sociale bijdragen. Je blijft wel met een studentenovereenkomst werken.</li>
-      <li>Je teller volg je op <a href="https://www.studentatwork.be">Student@work</a> (website of app, aanmelden met itsme of eID).</li>
-      <li>Ben je afgestudeerd in het hoger onderwijs, dan mag je nog tot en met 30 september als jobstudent werken.</li>
-    </ul>
-    <p>Je uren als student-zelfstandige tellen <strong>niet</strong> mee in die 650 uur. Voor je zaak bestaat er geen urenlimiet, enkel inkomensgrenzen.</p>
-
-    <h2>Welk bedrag vul je in?</h2>
-    <p>Vul op de startpagina je <strong>brutoloon</strong> in: het totaal van al je loonbrieven van 2026, vóór de afhouding van 2,71%. De site trekt die bijdrage zelf af.</p>
-    <div class="tbl"><table>
-      <thead><tr><th>Waar vind je het?</th><th>Wat staat er?</th><th>Wat vul je in?</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Je loonbrieven</strong></td><td>Brutoloon, solidariteitsbijdrage (2,71%) en wat je netto op je rekening kreeg.</td><td>Tel de <strong>brutolonen</strong> van 2026 op.</td></tr>
-        <tr><td><strong>Fiche 281.10</strong> (begin 2027, per werkgever)</td><td>Je belastbaar loon: al <strong>ná</strong> de 2,71%.</td><td>Deel door 0,9729. Bv. € 973 → € 1.000 bruto.</td></tr>
-        <tr><td><strong>Je bankrekening</strong></td><td>Je nettoloon.</td><td>Ook ≈ ÷ 0,9729, als er geen bedrijfsvoorheffing ingehouden is.</td></tr>
-        <tr><td><strong>Student@work</strong></td><td>Je gewerkte uren, geen bedragen.</td><td>Je uren.</td></tr>
-      </tbody>
-    </table></div>
-    <div class="note">Voorbeeld: € 1.000 brutoloon − 2,71% (€ 27,10) = € 972,90. Binnen de 650 uur en met een geldig schriftelijk contract wordt er normaal geen bedrijfsvoorheffing ingehouden. Werd er toch voorheffing afgehouden, dan krijg je die terug via je belastingaangifte; het is geen kost.</div>
-
-    <h2>Per grens: wat telt mee?</h2>
-    <div class="tbl"><table>
-      <thead><tr><th>Grens</th><th>Je studentenjob</th><th>Je zaak</th></tr></thead>
-      <tbody>
-        <tr><td><a href="#sociale-bijdragen"><strong>Sociale bijdragen</strong></a></td><td>Telt <strong>niet</strong> mee</td><td>Netto belastbaar inkomen uit je zaak</td></tr>
-        <tr><td><a href="#statuut"><strong>Statuut (hoofdberoep)</strong></a></td><td>Telt <strong>niet</strong> mee</td><td>Netto belastbaar inkomen uit je zaak (grens € 17.374,08)</td></tr>
-        <tr><td><a href="#personenbelasting"><strong>Personenbelasting</strong></a></td><td>Telt mee: <strong>samen</strong> met je winst belast</td><td>Telt mee</td></tr>
-        <tr><td><a href="#ten-laste"><strong>Ten laste van je ouders</strong></a></td><td>Telt mee</td><td>Telt mee; de € 7.010 vrijstelling deel je</td></tr>
-        <tr><td><a href="#statuut"><strong>Groeipakket</strong></a></td><td>Uren: 650 per jaar + max. 80 per maand gewone arbeid</td><td>Niet in hoofdberoep vallen</td></tr>
-      </tbody>
-    </table></div>
-    <p>Voor het Groeipakket worden je studentenjob, gewone arbeid en je zaak elk <strong>apart</strong> getoetst aan hun eigen grens.</p>
-
-    <h2>Personenbelasting: samen belast</h2>
-    <p>Je loon en je winst worden opgeteld en samen belast met de schijven van de <a href="#personenbelasting">personenbelasting</a>. Je hebt maar één belastingvrije som van € 11.550. Wel krijg je voor <strong>elke soort inkomen een eigen forfait</strong>: 30% van je loon (na de 2,71%) en 30% van je winst, elk met een maximum van € 6.070.</p>
-    <p>Heb je <strong>enkel</strong> een studentenjob, dan betaal je geen belasting tot ongeveer € 16.960 brutoloon (€ 16.500 na de 2,71%, min 30% forfait = € 11.550). Op sommige sites zie je nog € 15.971: dat is berekend met de oude belastingvrije som van € 11.180.</p>
-    <p>Een belastingaangifte indienen is voor jobstudenten altijd verplicht, ook als je weinig verdient.</p>
-
-    <h2>Ten laste van je ouders: één gedeelde vrijstelling</h2>
-    <p>De eerste € 7.010 van je inkomsten als jobstudent en als student-zelfstandige <strong>samen</strong> telt niet mee. Daarna trek je kosten af:</p>
-    <ul>
-      <li>op je <strong>loon</strong>: 20%, met een minimum van € 580;</li>
-      <li>op je <strong>winst</strong>: 20%, of je werkelijke kosten.</li>
-    </ul>
-    <p>Wat overblijft, samen met eventueel onderhoudsgeld, mag niet hoger zijn dan € 12.300. Heb je enkel een studentenjob, dan is dat ongeveer € 23.010 brutoloon (€ 22.385 na de 2,71%).</p>
-
-    <h2>Groeipakket (Vlaanderen)</h2>
-    <ul>
-      <li>Tot en met de maand waarin je 18 wordt, speelt werken geen rol.</li>
-      <li>Van 18 tot 25 jaar: maximaal <strong>650 uur per jaar</strong> met een studentenovereenkomst, plus maximaal <strong>80 uur per maand</strong> met een gewoon contract (interim, flexijob …).</li>
-      <li>Uren boven de 650 tellen mee als gewone arbeid, dus voor die 80 uur per maand.</li>
-      <li>Werk je in een maand te veel, dan is er voor <strong>die maand</strong> geen Groeipakket. De maand erna kan het weer.</li>
-      <li>Hoeveel je verdient met je job, speelt voor het Groeipakket geen rol. Als student-zelfstandige verlies je het enkel als je in hoofdberoep valt.</li>
-    </ul>
-    <div class="note">Woon je in Brussel of Wallonië, dan gelden andere urengrenzen (240 uur per kwartaal). Die rekent deze site nog niet mee.</div>
-
-    <h2>Rekenvoorbeeld</h2>
-    <p>€ 15.000 omzet uit je zaak (zonder handelsgoederen, met forfait) en € 5.000 brutoloon als jobstudent, binnen de 650 uur:</p>
-    <div class="chain">
-      <div><span>Zaak: € 15.000 − forfait 30%</span><b>€ 10.500 netto</b></div>
-      <div><span>Job: € 5.000 − 2,71% = € 4.864,50 − forfait 30%</span><b>€ 3.405 netto</b></div>
-      <div><span>Sociale bijdragen (enkel op je zaak): 20,5% × (€ 10.500 − € 8.687)</span><b>€ 372</b></div>
-      <div><span>Personenbelasting op € 13.905 samen</span><b>€ 589</b></div>
-      <div class="em"><span>Nettobestaansmiddelen: € 4.864,50 + € 15.000 − € 7.010 − 20%</span><b>€ 10.284</b></div>
-    </div>
-    <p>Zonder de studentenjob zou je met € 10.500 netto onder de belastingvrije som blijven en geen personenbelasting betalen. Je job duwt je er dus over. Je blijft wel ten laste van je ouders en je houdt het Groeipakket.</p>
-    <p class="src">Bronnen: <a href="https://www.studentatwork.be/nl/urenpakket-en-impact.html">Student@work</a> · <a href="https://www.vlaanderen.be/vlaams-groeipakket/je-hebt-een-kind-tussen-18-en-25-jaar/werken-tijdens-de-studies">Vlaams Groeipakket: werken tijdens de studies</a> · <a href="https://www.vlaio.be/nl/begeleiding-advies/start/ondernemen-als-student-zelfstandige/veelgestelde-vragen/veelgestelde-vragen-na-de-opstart-van-je-student">VLAIO</a> · <a href="https://www.wikifin.be/nl/belasting-werk-en-inkomen/belastingaangifte/je-beroepsinkomen/je-bent-student">Wikifin</a> · <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/persoonlijke-situatie/personen-ten-laste/nettobestaansmiddelen">FOD Financiën nettobestaansmiddelen</a> · <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/beroepsinkomen">FOD Financiën beroepsinkomen</a> · art. 51, 142 en 143, 7° WIB 92</p>
-  </div>
-  <aside class="you" data-you="job"></aside>
-</div></article>
 </main>
 
 <footer class="band"><div class="wrap">Bedragen voor inkomstenjaar 2026 (aanslagjaar 2027), stand 30 november 2026. Dit is een schatting, geen fiscaal advies. Twijfel je, vraag het na bij je sociaal verzekeringsfonds of een boekhouder.</div></footer>
 
 <script>
 {
-const G={voorl:98.51,sbLow:8687.04,sbHigh:17374.08,rate:.205,bvs:11550,nbm:12300,vrij:7010,nbmPct:.2,forf:.3,forfMax:6070,sol:.0271,rsz:.1307,uren:650,minL:580};
+const G={voorl:98.51,sbLow:8687.04,sbHigh:17374.08,rate:.205,bvs:11550,nbm:12300,vrij:7010,nbmPct:.2,forf:.3,forfMax:6070};
 const FUNDS={none:0,acerta:.0305,xerius:.0305,liantis:.0395,securex:.041,ander:.0425};
-const DEF={omzet:15000,goods:0,home:true,fund:'none',costMode:'forf',costs:0,loon:0,uren:0};
+const DEF={omzet:15000,goods:0,home:true,fund:'none',costMode:'forf',costs:0};
 const eur=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(v));
 const eur2=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',minimumFractionDigits:2}).format(v);
 const num=s=>{const v=parseFloat(String(s).replace(/\./g,'').replace(',','.'));return isFinite(v)&&v>0?v:0};
@@ -591,19 +502,10 @@ function calc(O,s){
   const bw=Math.max(0,base-paid),real=s.costMode==='real',f=real?Math.min(s.costs,bw):Math.min(G.forf*bw,G.forfMax),N=bw-f;
   // Definitieve bijdrage 2026 (afrekening ± 2 jaar later), berekend op het netto inkomen van 2026
   const hb=N>=G.sbHigh,sb=(hb?G.rate*N:Math.max(0,N-G.sbLow)*G.rate)*bk,settle=sb-paid;
-  // Studentenjob: 2,71% binnen 650 uur, daarboven 13,07% (verhoudingsgewijs volgens de uren)
-  const L=s.loon||0,u=s.uren||0,xs=u>G.uren?(u-G.uren)/u:0;
-  const rsz=L*((1-xs)*G.sol+xs*G.rsz),Lb=L-rsz;             // belastbaar brutoloon (na sociale bijdragen)
-  const fL=Math.min(G.forf*Lb,G.forfMax),NL=Lb-fL;          // eigen forfait 30% per inkomenscategorie (art. 51 WIB 92)
-  const Nt=N+NL;                                            // loon en winst worden samen belast
-  const t=.25*Math.min(Nt,16720)+.4*Math.min(Math.max(Nt-16720,0),29510-16720)+.45*Math.min(Math.max(Nt-29510,0),51070-29510)+.5*Math.max(Nt-51070,0);
+  const t=.25*Math.min(N,16720)+.4*Math.min(Math.max(N-16720,0),29510-16720)+.45*Math.min(Math.max(N-29510,0),51070-29510)+.5*Math.max(N-51070,0);
   const fed=Math.max(0,t-.25*G.bvs),gem=0;
-  // Nettobestaansmiddelen: eerste € 7.010 van job + zaak samen vrij, dan kosten (loon: 20%, min. € 580; winst: 20% of werkelijke kosten)
-  const W=real?Math.max(0,bw-s.costs):bw;
-  const nb=first=>{let eL,eW;if(first==='L'){eL=Math.min(Lb,G.vrij);eW=Math.min(W,G.vrij-eL)}else{eW=Math.min(W,G.vrij);eL=Math.min(Lb,G.vrij-eW)}
-    const Lr=Lb-eL,Wr=W-eW,cL=Lr>0?Math.max(G.nbmPct*Lr,Math.min(G.minL,Lr)):0,cW=real?0:G.nbmPct*Wr;return{v:Math.max(0,Lr-cL)+Math.max(0,Wr-cW),eL,eW,cL,cW}};
-  const A=nb('L'),B=nb('W'),NB=A.v<=B.v?A:B,nbm=NB.v;
-  return{O,base,paid,sb,settle,hb,bw,f,N,fed,gem,nbm,NB,L,u,rsz,Lb,fL,NL,Nt,net:base-sb-fed-gem+L-rsz};
+  const nbm=real?Math.max(0,bw-s.costs-G.vrij):Math.max(0,bw-G.vrij)*(1-G.nbmPct);
+  return{O,base,paid,sb,settle,hb,bw,f,N,fed,gem,nbm,net:base-sb-fed-gem};
 }
 function omzetFor(key,target,s){
   let lo=s.goods,hi=s.goods+120000;
@@ -615,9 +517,9 @@ const LIM=[
   ok:(s,r)=>r.paid>0?`Je definitieve bijdrage voor 2026 is € 0. De ${eur(r.paid)} die je in 2026 betaalde, krijg je terug bij de afrekening (± 2028). Je mag ze wel aftrekken voor 2026; wat je terugkrijgt, geef je aan als inkomen in het jaar dat je het ontvangt.`:'Je definitieve bijdrage voor 2026 is € 0. Vraag de vrijstelling zelf aan bij je sociaal verzekeringsfonds, anders betaal je toch voorlopige bijdragen. Die krijg je dan pas terug bij de afrekening (± 2028).',
   over:r=>r.hb?`Je bent zelfstandige in hoofdberoep: je betaalt 20,5% op je héle netto inkomen, ongeveer ${eur(r.sb)} voor 2026.`:`Je betaalt 20,5% op het deel boven € 8.687,04. Dat is ongeveer ${eur(r.sb)} voor 2026.`,
   src:['RSVZ','https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sociaal-beleid-vorm-geven/zelfstandigen/bijdragennota_2026_tabel_nl.pdf']},
- {id:'pb',pg:'personenbelasting',t:'Personenbelasting',key:'Nt',lim:G.bvs,on:'netto belastbaar inkomen, zaak + job',
+ {id:'pb',pg:'personenbelasting',t:'Personenbelasting',key:'N',lim:G.bvs,on:'netto belastbaar inkomen',
   ok:'Je netto inkomen blijft binnen de belastingvrije som. Je betaalt geen personenbelasting.',
-  over:r=>`Je betaalt ongeveer ${eur(r.fed)} federale personenbelasting voor 2026.`+(r.L>0?' Je loon en je winst worden samen belast.':''),
+  over:r=>`Je betaalt ongeveer ${eur(r.fed)} federale personenbelasting voor 2026.`,
   src:['BDO kerncijfers AJ 2027','https://www.bdo.be/nl-be/publicaties/news-alerts/2026/kerncijfers-personenbelasting-geindexeerde-bedragen-inkomstenbelastingen-(aj-2025-2026-2027)']},
  {id:'tl',pg:'ten-laste',t:'Fiscaal ten laste van je ouders',key:'nbm',lim:G.nbm,on:'nettobestaansmiddelen',home:true,
   ok:'Je ouders houden hun belastingvoordeel voor jou (een hogere belastingvrije som).',
@@ -626,7 +528,6 @@ const LIM=[
  {id:'hb',pg:'statuut',t:'Statuut en Groeipakket',key:'N',lim:G.sbHigh,on:'netto belastbaar inkomen',
   ok:s=>s.home?'Je blijft student-zelfstandige en je ouders houden het Groeipakket.':'Je blijft student-zelfstandige en houdt het Groeipakket.',
   over:(r,s)=>s.home?'Je bent zelfstandige in hoofdberoep, daardoor krijgen je ouders geen Groeipakket meer voor jou.':'Je bent zelfstandige in hoofdberoep, daardoor krijg je geen Groeipakket meer.',
-  warn:r=>r.u>G.uren?` Let op: je werkt ${Math.round(r.u)} uur als jobstudent. Uren boven 650 tellen mee als gewone arbeid: werk je daardoor in een maand meer dan 80 uur, dan is er voor die maand geen Groeipakket.`:'',
   src:['Vlaams Groeipakket','https://www.vlaanderen.be/vlaams-groeipakket-behouden-voor-wie-werkt-en-studeert']}
 ];
 
@@ -646,7 +547,7 @@ function render(){
     $('headline').innerHTML=`Nog <em>${eur(next.at-s.omzet)}</em> omzet`;
     $('subline').textContent=`Tot ${eur(next.at)} omzet blijf je onder deze grens.`+(L.some(l=>l.hit)?` Je bent al over: ${L.filter(l=>l.hit).map(l=>l.t.toLowerCase()).join(', ')}.`:' Je zit nu onder alle grenzen.');}
   else{$('kick').textContent='Alle grenzen overschreden';$('headline').innerHTML=`<em>${eur(s.omzet-L[L.length-1].at)}</em> boven de laatste grens`;$('subline').textContent='Je valt in hoofdberoep. Bekijk de kaarten hieronder.'}
-  $('keep').innerHTML=[[r.L>0?'Netto belastbaar (zaak + job)':'Netto belastbaar',r.Nt],['Sociale bijdragen 2026',r.sb],['Belasting',r.fed],['Je houdt over',r.net]].map(([k,v])=>`<div>${k}<strong>${eur(v)}</strong></div>`).join('');
+  $('keep').innerHTML=[['Netto belastbaar',r.N],['Sociale bijdragen 2026',r.sb],['Belasting',r.fed],['Je houdt over',r.net]].map(([k,v])=>`<div>${k}<strong>${eur(v)}</strong></div>`).join('');
   $('cards').innerHTML=LIM.map(l=>{const x=L.find(y=>y.id===l.id);
     const cls=x.na?'na':x.hit?'over':x.near?'near':'';const lab=x.na?'Niet van toepassing':x.hit?'Overschreden':x.near?'Bijna':'Onder de grens';
     const fillp=Math.min(100,x.val/l.lim*100);
@@ -654,13 +555,12 @@ function render(){
     return`<article class="card${x.na?' off':''}"><div class="head"><h3>${l.t}</h3><span class="pill ${cls}">${lab}</span></div>
     ${x.na?'<p>Je woont niet bij je ouders, dus deze grens speelt niet.</p>':`<div class="meter${x.hit?' over':''}"><i style="width:${fillp}%"></i></div>
     <dl class="facts"><dt>Grens (${l.on})</dt><dd>${eur2(l.lim)}</dd><dt>Jij nu</dt><dd>${eur(x.val)}</dd><dt>In omzet</dt><dd>${eur(x.at)}</dd><dt>Ruimte</dt><dd>${room}</dd></dl>
-    <p>${x.hit?l.over(r,s):(typeof l.ok==='function'?l.ok(s,r):l.ok)}${l.warn?l.warn(r):''}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
-  const rows=[['Omzet (excl. betaalde sociale bijdragen 2026)',s.omzet],['− Handelsgoederen',-s.goods],['= Brutowinst',r.bw,1],[s.costMode==='real'?'− Werkelijke beroepskosten':`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],...(r.L>0?[['Brutoloon studentenjob',r.L],['− Solidariteitsbijdrage'+(r.u>G.uren?' en RSZ':''),-r.rsz],['− Forfait 30% op je loon',-r.fL],['= Netto belastbaar loon',r.NL,1],['Totaal netto belastbaar (zaak + job)',r.Nt,1]]:[]),['Definitieve sociale bijdragen 2026 (enkel op je zaak)',r.sb],['− Personenbelasting (federaal)',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
+    <p>${x.hit?l.over(r,s):(typeof l.ok==='function'?l.ok(s,r):l.ok)}</p>`}<a class="more" href="#${l.pg}">Hoe werkt dit? →</a><div class="src">Bron: <a href="${l.src[1]}">${l.src[0]}</a></div></article>`}).join('');
+  const rows=[['Omzet (excl. betaalde sociale bijdragen 2026)',s.omzet],['− Handelsgoederen',-s.goods],['= Brutowinst',r.bw,1],[s.costMode==='real'?'− Werkelijke beroepskosten':`− Forfait 30% (max. € 6.070)`,-r.f],['= Netto belastbaar inkomen',r.N,1],['Definitieve sociale bijdragen 2026',r.sb],['− Personenbelasting (federaal)',-(r.fed+r.gem)],['Je houdt over (na alle bijdragen en belasting)',r.net,1],['Nettobestaansmiddelen (ten laste)',r.nbm]];
   $('steps').innerHTML=rows.map(([k,v,t])=>`<tr class="${t?'tot':''}"><td>${k}</td><td>${eur(Math.abs(v))}</td></tr>`).join('');
   const rc=s.costMode==='real';$('costF').setAttribute('aria-pressed',!rc);$('costR').setAttribute('aria-pressed',rc);$('costBox').hidden=!rc;
   const fo30=Math.min(G.forf*r.bw,G.forfMax);
   $('costHint').innerHTML=rc?'Je werkelijke beroepskosten voor 2026: gereedschap, werkkledij, gsm, verplaatsingen … Je moet ze allemaal kunnen bewijzen. Dat loont pas als ze hoger zijn dan het forfait waar je recht op hebt, want je kan niet beide gebruiken. Handelsgoederen en sociale bijdragen vul je hier niet in.'+(s.costs>0&&s.costs<fo30?`<span class="warn"><b aria-hidden="true">!</b><span>Het forfait is voor jou ${eur(fo30)}, ${eur(fo30-s.costs)} meer dan je werkelijke kosten. Het is beter om het forfait te gebruiken. <a href="#forfait">Waarom? Lees hier</a></span></span>`:''):'30% van je brutowinst, maximaal € 6.070, zonder bewijsstukken. Dit krijg je automatisch als je geen kosten aangeeft. <a href="#forfait">Meer over het forfait</a>';
-  $('urenHint').innerHTML=s.uren>G.uren?`<span class="warn"><b aria-hidden="true">!</b><span>Je zit ${Math.round(s.uren-G.uren)} uur boven de 650. Op die uren betaal je de gewone 13,07% RSZ, en ze tellen voor het Groeipakket als gewone arbeid (max. 80 uur per maand).</span></span>`:'Je gewerkte uren als jobstudent in 2026. Je teller vind je op Student@work (max. 650 uur aan 2,71%).'+(s.loon>0&&!s.uren?' Laat je dit leeg, dan rekenen we met maximaal 650 uur.':'');
   $('homeY').setAttribute('aria-pressed',s.home);$('homeN').setAttribute('aria-pressed',!s.home);
   you(r,L,s);
   try{localStorage.setItem('szgrens',JSON.stringify(st))}catch(e){}
@@ -673,14 +573,12 @@ function you(r,L,s){
   const sb=at('sb'),pb=at('pb'),tl=at('tl'),hb=at('hb');
   box('sb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbLow)],['Grens in omzet',eur(sb.at)],['Ruimte',room(sb)],['Definitieve bijdrage 2026',eur(r.sb)],...(r.paid>0?[['Al betaald in 2026',eur(r.paid)],[r.settle>=0?'Bijbetalen ± 2028':'Terug ± 2028',eur(Math.abs(r.settle))]]:[])],
     r.hb?`Je zit boven € 17.374,08 en bent dus zelfstandige in hoofdberoep: 20,5% op je héle netto inkomen van ${eur(r.N)}.`:sb.hit?`Je betaalt 20,5% op ${eur(r.N-G.sbLow)} (het deel boven de grens).`:r.paid>0?`Je zit onder de grens: je definitieve bijdrage is € 0 en je krijgt de ${eur(r.paid)} die je betaalde terug.`:'Je zit onder de grens: geen sociale bijdragen, als je de vrijstelling aanvraagt.');
-  box('pb','',[...(r.L>0?[['Netto uit je zaak',eur(r.N)],['Netto uit je job',eur(r.NL)]]:[]),['Netto belastbaar'+(r.L>0?' (samen)':''),eur(r.Nt)],['Belastingvrije som',eur(G.bvs)],['Grens in omzet',eur(pb.at)],['Ruimte',room(pb)],['Federale belasting',eur(r.fed)]],
+  box('pb','',[['Netto belastbaar',eur(r.N)],['Belastingvrije som',eur(G.bvs)],['Grens in omzet',eur(pb.at)],['Ruimte',room(pb)],['Federale belasting',eur(r.fed)]],
     pb.hit?`Ongeveer ${eur(r.fed)} federale personenbelasting voor 2026.`:'Je netto inkomen valt binnen de belastingvrije som: geen belasting.');
-  box('tl','',s.home?[['Brutowinst',eur(r.bw)],...(r.L>0?[['Loon (na solidariteitsbijdrage)',eur(r.Lb)]]:[]),['− vrijgestelde schijf',eur(r.NB.eL+r.NB.eW)],['− kosten',eur(r.NB.cL+r.NB.cW+(s.costMode==='real'?Math.min(s.costs,r.bw):0))],['Nettobestaansmiddelen',eur(r.nbm)],['Grens',eur(G.nbm)],['Ruimte',room(tl)]]:[],
+  box('tl','',s.home?[['Brutowinst',eur(r.bw)],['− vrijgestelde schijf',eur(Math.min(r.bw,G.vrij))],['− 20% kosten',eur(Math.max(0,r.bw-G.vrij)*G.nbmPct)],['Nettobestaansmiddelen',eur(r.nbm)],['Grens',eur(G.nbm)],['Ruimte',room(tl)]]:[],
     !s.home?'Je woont niet bij je ouders, dus deze grens speelt voor jou niet.':tl.hit?'Je ouders kunnen je niet meer ten laste nemen.':'Je ouders kunnen je ten laste blijven nemen.');
   box('hb','',[['Netto belastbaar',eur(r.N)],['Grens',eur2(G.sbHigh)],['Grens in omzet',eur(hb.at)],['Ruimte',room(hb)]],
     LIM[3].ok&&hb.hit?LIM[3].over(r,s):LIM[3].ok(s));
-  box('job','',r.L>0?[['Brutoloon',eur(r.L)],[r.u>G.uren?'Solidariteitsbijdrage + RSZ':'Solidariteitsbijdrage (2,71%)',eur(r.rsz)],['Netto loon',eur(r.L-r.rsz)],['Forfait 30% op loon',eur(r.fL)],['Netto belastbaar loon',eur(r.NL)],['Samen met je zaak',eur(r.Nt)],['Uren'+(r.u?'':' (niet ingevuld)'),r.u?Math.round(r.u)+' / 650':'—']]:[],
-    r.L>0?(r.u>G.uren?`Je zit ${Math.round(r.u-G.uren)} uur boven de 650: daarop betaal je 13,07% RSZ en ze tellen voor het Groeipakket als gewone arbeid (max. 80 uur per maand).`:'Je studentenjob telt mee voor je belasting en voor ten laste, niet voor je sociale bijdragen als zelfstandige.'):'Vul op de startpagina je brutoloon als jobstudent in om je eigen cijfers te zien.');
   const fo30=Math.min(G.forf*r.bw,G.forfMax);
   if(s.costMode==='real'){box('fo','',[['Brutowinst',eur(r.bw)],['Werkelijke kosten',eur(r.f)],['Forfait zou zijn',eur(fo30)],['Netto belastbaar',eur(r.N)]],
     r.f>=fo30?`Je werkelijke kosten liggen ${eur(r.f-fo30)} hoger dan het forfait: aangeven loont, als je alles kan bewijzen.`:`Je werkelijke kosten liggen ${eur(fo30-r.f)} lager dan het forfait. Met het forfait zou je netto inkomen lager uitkomen.`);return}
@@ -696,7 +594,7 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('costs').value=st.costs?Math.round(st.costs).toLocaleString('nl-BE'):'';$('loon').value=st.loon?Math.round(st.loon).toLocaleString('nl-BE'):'';$('uren').value=st.uren?Math.round(st.uren):''}
+function fill(){$('omzet').value=st.omzet?Math.round(st.omzet).toLocaleString('nl-BE'):'';$('goods').value=st.goods?Math.round(st.goods).toLocaleString('nl-BE'):'';$('fee').value=FUNDS[st.fund]!==undefined?st.fund:'none';$('costs').value=st.costs?Math.round(st.costs).toLocaleString('nl-BE'):''}
 $('omzet').addEventListener('input',e=>{st.omzet=num(e.target.value);render()});
 $('omzet').addEventListener('blur',fill);
 $('slide').addEventListener('input',e=>{st.omzet=+e.target.value;$('omzet').value=st.omzet.toLocaleString('nl-BE');render()});
@@ -708,10 +606,6 @@ $('costF').addEventListener('click',()=>{st.costMode='forf';render()});
 $('costR').addEventListener('click',()=>{st.costMode='real';render();$('costs').focus()});
 $('costs').addEventListener('input',e=>{st.costs=num(e.target.value);render()});
 $('costs').addEventListener('blur',fill);
-$('loon').addEventListener('input',e=>{st.loon=num(e.target.value);render()});
-$('loon').addEventListener('blur',fill);
-$('uren').addEventListener('input',e=>{st.uren=num(e.target.value);render()});
-$('uren').addEventListener('blur',fill);
 $('homeN').addEventListener('click',()=>{st.home=false;render()});
 $('reset').addEventListener('click',()=>{st={...DEF};fill();render()});
 fill();render();route();
